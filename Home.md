@@ -14,5 +14,5 @@ The software contains a scalable hybrid CPU-GPU implementation that processes im
 |----------------------------|----------------------------|----------------------------|----------------------------|
 |[NIST MIST](https://isg.nist.gov/deepzoomweb/resources/csmet/pages/image_stitching/image_stitching.html) | [Link to Installation Guide]| [Link to User Guide] | [Link to Technical Documentation] |
 
-1. Installation Guide
-2. User Guide
+
+
