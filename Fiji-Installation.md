@@ -23,9 +23,12 @@ Installing the plugin into [Fiji](http://fiji.sc/Fiji) is simplified using Fiji'
 # FFTW Installation
 FFTW (Fastest Fourer Transform in the West, http://fftw.org ) is a C implementation out of MIT that computes the Discrete Fourier transform. The plugin loads the library at run-time and uses the high performance FFTW functions in Java.
 
-Currently only 64-bit operating systems are supported.
+**Requirements:**
 
-64-bit Windows systems should be able to run the FFTW version without additional setup.
+1. 64-bit Operating System
+
+
+**64-bit Windows systems should be able to run the FFTW version without additional setup.**
 
 ## FFTW Installation on Unix (64-bit Mac OSX/Linux)
 
@@ -41,9 +44,13 @@ Currently only 64-bit operating systems are supported.
 
 # CUDA Installation
 
-CUDA is the Compute Unified Device Architecture and is a language developed by NVIDIA. IT is used to execute code on NVIDIA GPUs to obtain high performance. In order to use this library you need to have an NVIDIA GPU installed on your system and have the CUDA toolkit version 5.5.
+CUDA is the Compute Unified Device Architecture and is a language developed by NVIDIA. IT is used to execute code on NVIDIA GPUs to obtain high performance. 
 
-This version is only supported by 64-bit operating systems.
+**Requirements:**
+
+1. NVIDIA GPU installed on your system
+2. CUDA toolkit version 5.5.
+3. 64-bit operating system
 
 ### CUDA Toolkit installation on Windows/Linux/MacOSX
 
