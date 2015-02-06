@@ -45,21 +45,12 @@ CUDA is the Compute Unified Device Architecture and is a language developed by N
 
 This version is only supported by 64-bit operating systems.
 
-### CUDA Toolkit installation on Windows
+### CUDA Toolkit installation on Windows/Linux/MacOSX
 
-1. Download CUDA toolkit v5.5 for the appropriate version of Windows 64-bit [CUDA Toolkit 5.5 Windows](https://developer.nvidia.com/cuda-toolkit-55-archive)
-2. Launch the executable and complete the installation
-3. Restart/Open Fiji
-4. CUDA option should be available in the MIST plugin.
-
-### CUDA Toolkit installation on Mac OSX
-1. Download CUDA toolkit v5.5 for the appropriate version of Mac OSX 64-bit: [CUDA Toolkit 5.5 Mac](https://developer.nvidia.com/cuda-toolkit-55-archive)
-2. Follow the instructions found here: [Toolkit MacOSX installation guide](http://docs.nvidia.com/cuda/cuda-getting-started-guide-for-mac-os-x/index.html#axzz34MbYZuma)
-3. Restart/Open Fiji
-4. CUDA option should be available in the MIST plugin.
-
-### CUDA Toolkit installation on Linux
-1. Download CUDA toolkit v5.5 for the appropriate version of Linux 64-bit [CUDA Toolkit 5.5 Linux](https://developer.nvidia.com/cuda-toolkit-55-archive)
-2. Follow the instructions found here: [Toolkit Linux installation guide](http://docs.nvidia.com/cuda/cuda-getting-started-guide-for-linux/index.html#axzz34MbYZuma)
+1. Download CUDA toolkit v5.5 for the appropriate operating system version [CUDA Toolkit 5.5](https://developer.nvidia.com/cuda-toolkit-55-archive)
+2. Install the CUDA Tookit
+  1. For Windows: Launch the executable and complete the installation 
+  2. For MacOSX: [Toolkit MacOSX installation guide](http://docs.nvidia.com/cuda/cuda-getting-started-guide-for-mac-os-x/index.html#axzz34MbYZuma)
+  3. For Linux: [Toolkit Linux installation guide](http://docs.nvidia.com/cuda/cuda-getting-started-guide-for-linux/index.html#axzz34MbYZuma)
 3. Restart/Open Fiji
 4. CUDA option should be available in the MIST plugin.
