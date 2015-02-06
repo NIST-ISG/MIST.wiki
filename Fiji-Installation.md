@@ -42,7 +42,7 @@ FFTW (Fastest Fourer Transform in the West, http://fftw.org ) is a C implementat
 5. Specify the FFTW library file in the _Advanced FFTW Options_ [FFTW options user guide](https://github.com/NIST-ISG/MIST/wiki/User-Guide#fftw-execution)  (default FFTW installation location is in /usr/local/lib)
   1. Linux library name example: _libfftw3.so_ (or similar)
   2. MacOSX library name example: _libfftw3.dylib_ (or similar)
-5. You should now be able to launch MIST using FFTW
+6. You should now be able to launch MIST using FFTW
 
 # CUDA Installation
 
