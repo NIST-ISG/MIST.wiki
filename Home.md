@@ -2,7 +2,7 @@
 
 Welcome to **MIST** - the National Institute of Standards and Technology's Microscopy Image Stitching application, developed by the Information Technology Laboratory-Software and Systems Division at NIST Gaithersburg. 
 
-This work concerns a stitching algorithm for large two dimensional image collections. We developed a novel method for optimizing the translations computed by the phase-correlation image method using the Fourier transform approach. This new method estimates the microscope stage repeatability from the computed translations of a grid of image tiles. It then optimizes all translation computation using a Hill Climbing algorithm. This minimizes the maximum uncertainty related to the translation computation for any pair of images.
+This work concerns a stitching algorithm for large two dimensional image collections. We developed a novel method for optimizing the translations computed by the phase-correlation image alignment method. This new method estimates the microscope stage repeatability from the computed translations of a grid of image tiles. It then optimizes all translation computation using a Hill Climbing algorithm. This minimizes the maximum uncertainty related to the translation computation for any pair of images.
 
 This method is validated on large sparse images with reference datasets, generated for computing the stitching errors on the assembled mosaic.
 
