@@ -38,7 +38,6 @@ FFTW (Fastest Fourer Transform in the West, http://fftw.org ) is a C implementat
 > `./configure --enable-shared && make && sudo make install`
 > 
 > (If configure fails, you may need to install additional compilers and/or libraries to complete the installation)
-
 4. Launch the Fiji MIST plugin and specify the FFTW library file in the _Advanced Options_. (default location is in /usr/local/lib)
   1. Linux library name example: _libfftw3.so_ (or similar)
   2. MacOSX library name example: _libfftw3.dylib_ (or similar)
