@@ -10,9 +10,9 @@ The software contains a scalable hybrid CPU-GPU implementation that processes im
 
 # Quick Navigation
 
-|About MIST|Installation Guide|User Guide|Technical Documenatation|
+|[About MIST](https://isg.nist.gov/deepzoomweb/resources/csmet/pages/image_stitching/image_stitching.html)|[Installation Guide](https://github.com/NIST-ISG/MIST/wiki/Fiji-Installation)|User Guide|Technical Documenatation|
 |----------------------------|----------------------------|----------------------------|----------------------------|
-|[NIST MIST](https://isg.nist.gov/deepzoomweb/resources/csmet/pages/image_stitching/image_stitching.html) | [Link to Installation Guide]| [Link to User Guide] | [Coming Soon] |
+
 
 
 
