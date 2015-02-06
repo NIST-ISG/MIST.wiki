@@ -46,7 +46,7 @@ FFTW (Fastest Fourer Transform in the West, http://fftw.org ) is a C implementat
 
 # CUDA Installation
 
-CUDA is the Compute Unified Device Architecture and is a language developed by NVIDIA. IT is used to execute code on NVIDIA GPUs to obtain high performance. 
+CUDA is the Compute Unified Device Architecture and is a language developed by NVIDIA. It is used to execute code on NVIDIA GPUs to obtain high performance. 
 
 **Requirements:**
 
