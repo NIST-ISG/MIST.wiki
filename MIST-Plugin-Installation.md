@@ -1,4 +1,4 @@
-# MIST Fiji Plugin Installation
+# MIST Plugin Installation
 
 Installing the plugin into [Fiji](http://fiji.sc/Fiji) is simplified using Fiji's update site manager. If the machine is not configured for the network then please refer to the manual installation.
 
