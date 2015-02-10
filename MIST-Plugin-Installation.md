@@ -36,7 +36,7 @@ FFTW (Fastest Fourer Transform in the West, http://fftw.org ) is a C implementat
 2. Extract source code to directory (tar xzvf fftw-3.3.4.tar.gz)
 3. From a terminal locate source code and run the following commands:
 '''
-> ./configure --enable-shared --prefix <Fiji.app directory>'
+> ./configure --enable-shared --prefix <Fiji.app directory>
 > make
 > sudo make install
 '''
