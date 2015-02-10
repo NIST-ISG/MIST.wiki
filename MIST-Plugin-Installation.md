@@ -35,9 +35,11 @@ FFTW (Fastest Fourer Transform in the West, http://fftw.org ) is a C implementat
 1. Download fftw-3.3.4.tar.gz from http://www.fftw.org/download.html
 2. Extract source code to directory (tar xzvf fftw-3.3.4.tar.gz)
 3. From a terminal locate source code and run the following commands:
-> `./configure --enable-shared --prefix <Fiji.app directory> && make && sudo make install`
-> 
-> (If configure fails, you may need to install additional compilers and/or libraries to complete the installation)
+
+    `./configure --enable-shared --prefix <Fiji.app directory> && make && sudo make install`
+    
+    (If configure fails, you may need to install additional compilers and/or libraries to complete the installation)
+
 4. Launch the Fiji MIST plugin 
 5. Specify the FFTW library file in the _Advanced FFTW Options_ [FFTW options user guide](https://github.com/NIST-ISG/MIST/wiki/User-Guide#fftw-execution)  (default FFTW installation location is in /usr/local/lib)
   1. Linux library name example: _libfftw3.so_ (or similar)
