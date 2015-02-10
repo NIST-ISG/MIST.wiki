@@ -10,7 +10,7 @@
     1. [JavaExecution](#java-execution)
     2. [FFTW Execution](#fftw-execution)
     3. [CUDA Execution](#cuda-execution)
-3. [Stitching Status Frame](#stitching-status-frame)
+3. [MIST Status Frame](#mist-status-frame)
 
 ### Launching MIST
 
@@ -139,11 +139,101 @@ Blending Types:
 * CUDA - Uses NVIDIA CUDA GPUs.
 
 ##### Java Execution
-##### FFTW Execution
-##### CUDA Execution
-#### Help
-### Stitching Status Frame
+![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/JavaWindow.png)
 
+**CPU worker threads** - Number of parallel workers to spawn (should not exceed number of phycial CPU cores)
+
+##### FFTW Execution
+![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/FftwWindow.png)
+
+**CPU worker threads** - Number of parallel workers to spawn (should not exceed number of phycial CPU cores)
+
+**FFTW Plan Type** - The type of FFTW plan to generate
+* Measure - Default, short creation time, usually ideal runtimes
+* Patient - Long planning time, more robust runtimes
+* Exhaustive - Very long planning time, most robust runtimes
+
+_Note: FFTW plans can be saved and reused to eliminate planning time._
+
+**Save Plan?** - Saves the FFTW plan that is generated to file.
+
+**Load Plan?** - Loads the FFTW plan from file.
+
+**FFTW Library File** - Specifies the FFTW library file to load. 
+Example Files:
+* Windows: libfftw3.dll
+* Linux: libfftw3.so
+* Mac OSX: libfftw3.dylib
+
+**Plan Location (or file)** - The location to load FFTW plans. If a file is specified, the file will be used when loading the plan. This path is also used for saving plans.
+
+_Note: [FFTW installation](https://github.com/NIST-ISG/MIST/wiki/MIST-Plugin-Installation#fftw-installation-on-unix-64-bit-mac-osxlinux)_
+
+##### CUDA Execution
+![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/CudaWindow.png)
+
+**CPU worker threads** - Number of parallel workers to spawn (should not exceed number of phycial CPU cores)
+
+** Execute Device Query** - Queries for all GPUs installed on the system and prints the information to the log.
+
+**Refresh Device Table** - Forces the table to re-query all GPUs and repopulate the table.
+
+**GPU Table** - Displays all available GPUs found on the machine. To use one (or more) GPUs, click the check box in the **Selected?** column.
+_Note: GPUs have limited memories, it is recommended to use GPUs with at least 1 GB of graphics memory depending on the size of the image grid._
+
+_Note: [CUDA Installation](https://github.com/NIST-ISG/MIST/wiki/MIST-Plugin-Installation#cuda-installation)_
+
+#### Help
+![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/HelpWindow.png)
+
+**Log Level** - Sets the log level for the user interface and the stitching execution. 
+Possible Options:
+* None - No logging
+* Mandatory - Logs important information
+* Helpful - Logs helpful information
+* Info - Logs informative information
+* Verbose - Logs all information
+
+_Note: The lower logging stack includes the logging levels above. Example: Helpful, includes Mandatory._
+
+** Debug Level** - Sets the debug level for the user interface and the stitching execution.
+Possible Options:
+* None - No debug logging
+* Mandatory - Logs important debug information
+* Helpful - Logs helpful debug information
+* Info - Logs informative debug information
+* Verbose - Logs all debug information
+
+_Note: The lower logging stack includes the logging levels above. Example: Helpful, includes Mandatory._
+
+**Open Help (PDF)** - Opens this document in PDF format.
+
+### MIST Status Frame
+![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/MISTStatus.png)
+ 
+**Progress** - If timeslices are used, shows the current timeslice, total timeslices, and number of groups (if entered as a comma separated list in the input parameters).
+
+**Progress bar** - Shows the % progress made for the current experiment.
+
+**Log Level** - Sets the log level for the user interface and the stitching execution. 
+Possible Options:
+* None - No logging
+* Mandatory - Logs important information
+* Helpful - Logs helpful information
+* Info - Logs informative information
+* Verbose - Logs all information
+
+_Note: The lower logging stack includes the logging levels above. Example: Helpful, includes Mandatory._
+
+** Debug Level** - Sets the debug level for the user interface and the stitching execution.
+Possible Options:
+* None - No debug logging
+* Mandatory - Logs important debug information
+* Helpful - Logs helpful debug information
+* Info - Logs informative debug information
+* Verbose - Logs all debug information
+
+_Note: The lower logging stack includes the logging levels above. Example: Helpful, includes Mandatory._
 
 
 
