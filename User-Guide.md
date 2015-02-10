@@ -10,6 +10,7 @@
     1. [Java Execution](#java-execution)
     2. [FFTW Execution](#fftw-execution)
     3. [CUDA Execution](#cuda-execution)
+  5. [Help](#help)
 3. [MIST Status Frame](#mist-status-frame)
 
 ***
