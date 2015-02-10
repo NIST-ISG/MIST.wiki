@@ -216,7 +216,7 @@ The MIST plugin consists of five tabs. Three of the tabs contain optional/advanc
 
 > _Note: The lower logging stack includes the logging levels above. Example: Helpful, includes Mandatory._
 
-> ** Debug Level** - Sets the debug level for the user interface and the stitching execution.
+> **Debug Level** - Sets the debug level for the user interface and the stitching execution.
 > Possible Options:
 > * None - No debug logging
 > * Mandatory - Logs important debug information
@@ -246,7 +246,7 @@ The MIST plugin consists of five tabs. Three of the tabs contain optional/advanc
 
 > _Note: The lower logging stack includes the logging levels above. Example: Helpful, includes Mandatory._
 
-> ** Debug Level** - Sets the debug level for the user interface and the stitching execution.
+> **Debug Level** - Sets the debug level for the user interface and the stitching execution.
 > Possible Options:
 > * None - No debug logging
 > * Mandatory - Logs important debug information
