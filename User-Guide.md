@@ -11,14 +11,18 @@
     2. [FFTW Execution](#fftw-execution)
     3. [CUDA Execution](#cuda-execution)
 3. [MIST Status Frame](#mist-status-frame)
-
+***
 ### Launching MIST
 
 Start Fiji. The plugin is located in the menu: _Plugins >> Stitching >> MIST_
 
+***
+
 ### MIST Graphical User Interface
 
 The MIST plugin consists of five tabs. Three of the tabs contain optional/advanced parameters. Below, we outline each tab and discuss all the available parameters for each tab. All options labeled with an * are required in order to start stitching. Each tab contains a ? icon. Clicking this icon will take you to a local copy of this documentation.
+
+***
 
 #### Input Parameters
 ![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/InputWindow.png)
@@ -61,6 +65,7 @@ The MIST plugin consists of five tabs. Three of the tabs contain optional/advanc
 
 **Timeslices** - The number of timeslices to stitch. Leave this field blank to stitch all timeslices. To stitch timeslices you must add the spcial format text **{ttt}** to the **File Pattern**. This input supports a comma separated list and/or a range using a '-'.
          Example: 1-25,35,45 = stitches timeslices 1 through 25, 35, and 45.
+***
 
 #### Output Parameters
 ![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/OutputWindow.png)
@@ -106,6 +111,8 @@ Blending Types:
 
 **Warning**: _Large image grids can cause out of memory errors. If the number of pixels in the image exceeds 2147483647, then the image must be exported using an alternative method. (imagePixelWidth*imagePixelHeight < 2147483647)_
 
+***
+
 #### Subgrid Parameters
 ![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/SubgridWindow.png)
 
@@ -118,6 +125,8 @@ Blending Types:
 **Extent Width**- The width for the subgrid.
 
 **Extent Height** - The height for the subgrid.
+
+***
 
 #### Advanced Parameters (optional)
 ![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/AdvancedWindow.png)
@@ -138,11 +147,14 @@ Blending Types:
 * FFTW - Uses FFTW libraries.
 * CUDA - Uses NVIDIA CUDA GPUs.
 
+***
+
 ##### Java Execution
 ![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/JavaWindow.png)
 
 **CPU worker threads** - Number of parallel workers to spawn (should not exceed number of phycial CPU cores)
 
+***
 ##### FFTW Execution
 ![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/FftwWindow.png)
 
@@ -169,6 +181,7 @@ Example Files:
 
 _Note: [FFTW installation](https://github.com/NIST-ISG/MIST/wiki/MIST-Plugin-Installation#fftw-installation-on-unix-64-bit-mac-osxlinux)_
 
+***
 ##### CUDA Execution
 ![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/CudaWindow.png)
 
@@ -182,6 +195,8 @@ _Note: [FFTW installation](https://github.com/NIST-ISG/MIST/wiki/MIST-Plugin-Ins
 _Note: GPUs have limited memories, it is recommended to use GPUs with at least 1 GB of graphics memory depending on the size of the image grid._
 
 _Note: [CUDA Installation](https://github.com/NIST-ISG/MIST/wiki/MIST-Plugin-Installation#cuda-installation)_
+
+***
 
 #### Help
 ![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/HelpWindow.png)
@@ -208,6 +223,7 @@ _Note: The lower logging stack includes the logging levels above. Example: Helpf
 
 **Open Help (PDF)** - Opens this document in PDF format.
 
+***
 ### MIST Status Frame
 ![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/MISTStatus.png)
  
@@ -235,6 +251,8 @@ Possible Options:
 
 _Note: The lower logging stack includes the logging levels above. Example: Helpful, includes Mandatory._
 
+**Cancel Execution** - Safely stops execution and releases used resources.
 
+***
 
 \* - required in order to start stitching
