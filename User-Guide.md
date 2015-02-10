@@ -11,7 +11,9 @@
     2. [FFTW Execution](#fftw-execution)
     3. [CUDA Execution](#cuda-execution)
 3. [MIST Status Frame](#mist-status-frame)
+
 ***
+
 ### Launching MIST
 
 Start Fiji. The plugin is located in the menu: _Plugins >> Stitching >> MIST_
