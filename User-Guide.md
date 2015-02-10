@@ -25,7 +25,7 @@
 
 ### MIST Graphical User Interface
 
-The MIST plugin consists of five tabs. Three of the tabs contain optional/advanced parameters. Below, we outline each tab and discuss all the available parameters for each tab. All options labeled with an * are required in order to start stitching. Each tab contains a ? icon. Clicking this icon will take you to a local copy of this documentation.
+The MIST plugin consists of five tabs. Three of the tabs contain optional/advanced parameters. Below, we outline each tab and discuss all the available parameters for each tab. All options labeled with an * are required in order to start stitching. Each tab contains a **?** button. When clicked a local copy of this documentation is generated.
 
 ***
 
