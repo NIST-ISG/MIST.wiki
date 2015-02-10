@@ -28,7 +28,7 @@ FFTW (Fastest Fourer Transform in the West, http://fftw.org ) is a C implementat
 1. Fiji 64-bit
 
 
-**64-bit Windows systems should be able to run the FFTW version without additional setup.**
+Note: _64-bit Windows systems should be able to run the FFTW version without additional setup._
 
 ## FFTW Installation on Unix (64-bit Mac OSX/Linux)
 
