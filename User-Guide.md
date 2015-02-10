@@ -192,7 +192,7 @@ The MIST plugin consists of five tabs. Three of the tabs contain optional/advanc
 
 > **CPU worker threads** - Number of parallel workers to spawn (should not exceed number of phycial CPU cores)
 
-> ** Execute Device Query** - Queries for all GPUs installed on the system and prints the information to the log.
+> **Execute Device Query** - Queries for all GPUs installed on the system and prints the information to the log.
 
 > **Refresh Device Table** - Forces the table to re-query all GPUs and repopulate the table.
 
