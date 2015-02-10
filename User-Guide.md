@@ -16,7 +16,9 @@
 
 ### Launching MIST
 
-Start Fiji. The plugin is located in the menu: _Plugins >> Stitching >> MIST_
+1. Start Fiji. 
+2. Click through the menus: _Plugins >> Stitching >> MIST_
+3. Click: _MIST_
 
 ***
 
