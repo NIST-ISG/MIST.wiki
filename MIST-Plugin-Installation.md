@@ -60,7 +60,7 @@ CUDA is the Compute Unified Device Architecture and is a language developed by N
 
 ### CUDA Toolkit installation on Windows/Linux/MacOSX
 
-1. Download CUDA toolkit v5.5 for the appropriate operating system version [CUDA Toolkit 5.5](https://developer.nvidia.com/cuda-toolkit-55-archive)
+1. Download CUDA toolkit v5.0 for the appropriate operating system version [CUDA Toolkit 5.0](https://developer.nvidia.com/cuda-toolkit-50-archive)
 2. Install the CUDA Tookit
   1. For Windows: Launch the executable and complete the installation 
   2. For MacOSX: [Toolkit MacOSX installation guide](http://docs.nvidia.com/cuda/cuda-getting-started-guide-for-mac-os-x/index.html#axzz34MbYZuma)
