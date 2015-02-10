@@ -55,7 +55,7 @@ CUDA is the Compute Unified Device Architecture and is a language developed by N
 **Requirements:**
 
 1. NVIDIA GPU installed on your system
-2. CUDA toolkit version 5.5.
+2. CUDA toolkit version 5.0
 3. Fiji 64-bit
 
 ### CUDA Toolkit installation on Windows/Linux/MacOSX
