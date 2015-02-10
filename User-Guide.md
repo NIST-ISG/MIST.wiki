@@ -7,7 +7,7 @@
   2. [Output Parameters](#output-parameters)
   3. [Subgrid Parameters](#subgrid-parameters)
   4. [Advanced Parameters (optional)](#advanced-parameters-(optional))
-    1. [JavaExecution](#java-execution)
+    1. [Java Execution](#java-execution)
     2. [FFTW Execution](#fftw-execution)
     3. [CUDA Execution](#cuda-execution)
 3. [MIST Status Frame](#mist-status-frame)
