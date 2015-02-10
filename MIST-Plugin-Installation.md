@@ -38,7 +38,7 @@ FFTW (Fastest Fourer Transform in the West, http://fftw.org ) is a C implementat
 
         ./configure --enable-shared --prefix=<Fiji.app directory>
         make
-        sudo make install
+        make install
         
  (If configure fails, additional compilers and/or libraries may be needed)
 
