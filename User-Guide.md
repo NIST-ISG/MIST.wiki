@@ -107,7 +107,37 @@ Blending Types:
 **Warning**: _Large image grids can cause out of memory errors. If the number of pixels in the image exceeds 2147483647, then the image must be exported using an alternative method. (imagePixelWidth*imagePixelHeight < 2147483647)_
 
 #### Subgrid Parameters
+![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/SubgridWindow.png)
+
+**Use full grid** - Updates the subgrid to use the full grid of images.
+
+**Start Col** - The start column for the subgrid.
+
+**Start Row** - The start row for the subgrid.
+
+**Extent Width**- The width for the subgrid.
+
+**Extent Height** - The height for the subgrid.
+
 #### Advanced Parameters (optional)
+![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/AdvancedWindow.png)
+
+**Number of FFT Peaks** - Specifies the number of peaks to check when computing the phase correlation image alignment method. We have determined that modifying this value can yield more accurate pre-optimization displacements. This value should not exceed 10. (Default: 2)
+
+**Stage Repeatability** - Sets the stage repeatability variable when computing the global optimization. This value is used to represent the repeatability of the microscope stage movement. It is used for determining the search space of the hill climbing algorithm.
+
+**Horizontal overlap** - Sets the horizontal overlap variable when computing the global optimization. This value is used to filter translations as good or bad. Good translations are used to identify the optimal starting position for the hill climbing algorithm. Setting this value can improve the accuracy of the image mosaic.
+
+**Vertical overlap** - Sets the vertical overlap variable when computing the global optimization. This value is used to filter translations as good or bad. Good translations are used to identify the optimal starting position for the hill climbing algorithm. Setting this value can improve the accuracy of the image mosaic.
+
+**Overlap uncertainty** - Sets the overlap uncertainty variable when computing the global optimization. This value is used to specify the range when filtering translations as good or bad. It is used in conjunction with the horizontal and vertical overlap variables.
+
+**Stitching Program** - Selects which type of program to execute. 
+* Auto - Determine which program to use. First checks if FFTW is available, if it is not then it falls back to Java.
+* Java - Uses the pure java implementation. This version uses single precision values, but is not as accurate as FFTW and CUDA.
+* FFTW - Uses FFTW libraries.
+* CUDA - Uses NVIDIA CUDA GPUs.
+
 ##### Java Execution
 ##### FFTW Execution
 ##### CUDA Execution
