@@ -1,4 +1,4 @@
-# Fiji Plugin User Guide
+# MIST User Guide
 
 ## Contents
 1. [Launching MIST](#launching-mist)
