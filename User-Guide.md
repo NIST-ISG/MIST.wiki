@@ -27,231 +27,231 @@ The MIST plugin consists of five tabs. Three of the tabs contain optional/advanc
 #### Input Parameters
 ![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/InputWindow.png)
 
-**Save Params** Button - Saves all parameters in MIST to a file.
+> **Save Params** Button - Saves all parameters in MIST to a file.
 
-**Begin Stitching** Button - Launches the stitching experiment.
+> **Begin Stitching** Button - Launches the stitching experiment.
 
-**Load Params** Button - Loads parameters from a file. Note: _Supports loading the statistics file that is generated after each experiment._
+> **Load Params** Button - Loads parameters from a file. Note: _Supports loading the statistics file that is generated after each experiment._
 
-\* **File Pattern Type** - Used to specify the type of file pattern. Possible options: **Sequential** and **Row-Column**.
+> \* **File Pattern Type** - Used to specify the type of file pattern. Possible options: **Sequential** and **Row-Column**.
 
-\* **File Pattern** - Used to load images from a directory. Changes based on the **File Pattern Type**
-* If the **File Pattern Type** = **Sequential**, then the **File Pattern** expects sequential style numbering.
+> \* **File Pattern** - Used to load images from a directory. Changes based on the **File Pattern Type**
+> * If the **File Pattern Type** = **Sequential**, then the **File Pattern** expects sequential style numbering.
 
-        Example 1: Img_pos0001_c01.tif = Img_pos{pppp}_c01.tif
-        Examples 2: Img_pos001_time001.tif = Img_pos{ppp}_time{ttt}.tif
-        {ppp} - Special text that represents position numbering between 0 and 999. Increase the number of p's to represent larger numbers.
-        {ttt} - Special text that represents timeslice number between 0 and 999. Each value of {ttt} will be stitched independently. Increase the number of t's to represent larger numbers. Specifying time slices is optional.
+>         Example 1: Img_pos0001_c01.tif = Img_pos{pppp}_c01.tif
+>         Examples 2: Img_pos001_time001.tif = Img_pos{ppp}_time{ttt}.tif
+>         {ppp} - Special text that represents position numbering between 0 and 999. Increase the number of p's to represent larger numbers.
+>         {ttt} - Special text that represents timeslice number between 0 and 999. Each value of {ttt} will be stitched independently. Increase the number of t's to represent larger numbers. Specifying time slices is optional.
 
-* If the **File Pattern Type** = **Row-Column**, then the **File Pattern** expects row-column style numbering.
+> * If the **File Pattern Type** = **Row-Column**, then the **File Pattern** expects row-column style numbering.
 
-        Example 1: Img_r1_c1.tif = Img_r{r}_c{c}.tif
-        Example 2: Img_row01_col01_time01.tif = Img_row{rr}_col{cc}_time{tt}.tif
-        {rr} - Special text for row numbering between 0 and 99. Increase the number of r's to represent larger numbers.
-        {cc} - Special text for column numbering between 0 and 99. Increase the number of c's to represent larger numbers.
-        {ttt} - Special text that represents timeslice number between 0 and 999. Each value of {ttt} will be stitched independently. Increase the number of t's to represent larger numbers. Specifying time slices is optional.
+>         Example 1: Img_r1_c1.tif = Img_r{r}_c{c}.tif
+>         Example 2: Img_row01_col01_time01.tif = Img_row{rr}_col{cc}_time{tt}.tif
+>         {rr} - Special text for row numbering between 0 and 99. Increase the number of r's to represent larger numbers.
+>         {cc} - Special text for column numbering between 0 and 99. Increase the number of c's to represent larger numbers.
+>         {ttt} - Special text that represents timeslice number between 0 and 999. Each value of {ttt} will be stitched independently. Increase the number of t's to represent larger numbers. Specifying time slices is optional.
 
-\* **Image Directory** - The directory where the source images are located. Select browse to open a directory browser.
+> \* **Image Directory** - The directory where the source images are located. Select browse to open a directory browser.
 
-\* **Starting Point** - The starting point of the microscope scan. Possible options: **Upper Left**, **Upper Right**, **Lower Left**, and **Lower Right**.
+> \* **Starting Point** - The starting point of the microscope scan. Possible options: **Upper Left**, **Upper Right**, **Lower Left**, and **Lower Right**.
 
-\* **Direction** - The direction the microscope moves. Possible options: **Vertical Combing**, **Vertical Continuous**, **Horizontal Combing**, and **Horizontal Continuous**.
+> \* **Direction** - The direction the microscope moves. Possible options: **Vertical Combing**, **Vertical Continuous**, **Horizontal Combing**, and **Horizontal Continuous**.
 
-**Assemble from metadata** - Generates the image mosaic using metadata from a previous run. **Important**:_You must specify the metadata directory in the [output tab](#output-parameters) to refer to the metadata directory of your previous run._
+> **Assemble from metadata** - Generates the image mosaic using metadata from a previous run. **Important**:_You must specify the metadata directory in the [output tab](#output-parameters) to refer to the metadata directory of your previous run._
 
-\* **Grid Width** - The number of images in a row (The number of columns, the width of the image grid)
+> \* **Grid Width** - The number of images in a row (The number of columns, the width of the image grid)
 
-\* **Grid Height** - The number of images in a column. (The number of rows, the height of the image grid)
+> \* **Grid Height** - The number of images in a column. (The number of rows, the height of the image grid)
 
-**Timeslices** - The number of timeslices to stitch. Leave this field blank to stitch all timeslices. To stitch timeslices you must add the spcial format text **{ttt}** to the **File Pattern**. This input supports a comma separated list and/or a range using a '-'.
-         Example: 1-25,35,45 = stitches timeslices 1 through 25, 35, and 45.
+> **Timeslices** - The number of timeslices to stitch. Leave this field blank to stitch all timeslices. To stitch timeslices you must add the spcial format text **{ttt}** to the **File Pattern**. This input supports a comma separated list and/or a range using a '-'.
+>          Example: 1-25,35,45 = stitches timeslices 1 through 25, 35, and 45.
 ***
 
 #### Output Parameters
 ![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/OutputWindow.png)
 
-**Use Image Directory as Output Directory** - Sets the output directory to be the same as the input directory.
+> **Use Image Directory as Output Directory** - Sets the output directory to be the same as the input directory.
 
-**Output Directory** - Specifies the location to save images and run statistics.
+> **Output Directory** - Specifies the location to save images and run statistics.
 
-Files that are saved:
-* **{namePrefix}**stitched-**{#}**.tiff
-* **{namePrefix}**statistics.txt
+> Files that are saved:
+> * **{namePrefix}**stitched-**{#}**.tiff
+> * **{namePrefix}**statistics.txt
 
-        {namePrefix} - the prefix used in **Filename Prefix**
-        {#} - The timeslice number (0 if no timeslices are used)
+>         {namePrefix} - the prefix used in **Filename Prefix**
+>         {#} - The timeslice number (0 if no timeslices are used)
 
-**Filename Prefix** - The prefix given to output files.
+> **Filename Prefix** - The prefix given to output files.
 
-**Metadata Directory** - The directory where metadata is written.
+> **Metadata Directory** - The directory where metadata is written.
 
-Files that are saved:
-* global-positions-{#}.txt
-* relative-positions-{#}.txt
-* relative-positions-no-optimization-{#}.txt
-* hillclimb-startings-positions-{#}.txt
+> Files that are saved:
+> * global-positions-{#}.txt
+> * relative-positions-{#}.txt
+> * relative-positions-no-optimization-{#}.txt
+> * hillclimb-startings-positions-{#}.txt
 
-        {#} - The timeslice number (0 if no timeslices are used)
+>         {#} - The timeslice number (0 if no timeslices are used)
 
-**Blending mode** - Selects the blending mode to be used for computing the mosaic image.
-Blending Types:
-* Overlay - Choose only one pixel from overlapping pixels based on highest accuracy
-* Linear - Smoothly alters the intensity of the overlapping area between images. Smoothness is determined by alpha. Value should be between (0, 5]
-* Average - Computes the average intensity
+> **Blending mode** - Selects the blending mode to be used for computing the mosaic image.
+> Blending Types:
+> * Overlay - Choose only one pixel from overlapping pixels based on highest accuracy
+> * Linear - Smoothly alters the intensity of the overlapping area between images. Smoothness is determined by alpha. Value should be between (0, 5]
+> * Average - Computes the average intensity
 
-**Warning:**: _RGB images may cause out of memory issues for linear and average blending. When generating the mosaic of RBG images it is recommended to use overlay images._
+> **Warning:**: _RGB images may cause out of memory issues for linear and average blending. When generating the mosaic of RBG images it is recommended to use overlay images._
 
-**Display Stitched Image** - Opens the blended image mosaic into Fiji.
+> **Display Stitched Image** - Opens the blended image mosaic into Fiji.
 
-**Save Full Stitched Image** - Writes the blended image mosaic to the **Output Directory**.
+> **Save Full Stitched Image** - Writes the blended image mosaic to the **Output Directory**.
 
-**Update** Button - Updates the estimated stitched image file size.
+> **Update** Button - Updates the estimated stitched image file size.
 
-**Preview Mosaic With No Overlap** - Opens the image mosaic into Fiji assuming 0% overlap.
+> **Preview Mosaic With No Overlap** - Opens the image mosaic into Fiji assuming 0% overlap.
 
-**Warning**: _Large image grids can cause out of memory errors. If the number of pixels in the image exceeds 2147483647, then the image must be exported using an alternative method. (imagePixelWidth*imagePixelHeight < 2147483647)_
+> **Warning**: _Large image grids can cause out of memory errors. If the number of pixels in the image exceeds 2147483647, then the image must be exported using an alternative method. (imagePixelWidth*imagePixelHeight < 2147483647)_
 
 ***
 
 #### Subgrid Parameters
 ![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/SubgridWindow.png)
 
-**Use full grid** - Updates the subgrid to use the full grid of images.
+> **Use full grid** - Updates the subgrid to use the full grid of images.
 
-**Start Col** - The start column for the subgrid.
+> **Start Col** - The start column for the subgrid.
 
-**Start Row** - The start row for the subgrid.
+> **Start Row** - The start row for the subgrid.
 
-**Extent Width**- The width for the subgrid.
+> **Extent Width**- The width for the subgrid.
 
-**Extent Height** - The height for the subgrid.
+> **Extent Height** - The height for the subgrid.
 
 ***
 
 #### Advanced Parameters (optional)
 ![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/AdvancedWindow.png)
 
-**Number of FFT Peaks** - Specifies the number of peaks to check when computing the phase correlation image alignment method. We have determined that modifying this value can yield more accurate pre-optimization displacements. This value should not exceed 10. (Default: 2)
+> **Number of FFT Peaks** - Specifies the number of peaks to check when computing the phase correlation image alignment method. We have determined that modifying this value can yield more accurate pre-optimization displacements. This value should not exceed 10. (Default: 2)
 
-**Stage Repeatability** - Sets the stage repeatability variable when computing the global optimization. This value is used to represent the repeatability of the microscope stage movement. It is used for determining the search space of the hill climbing algorithm.
+> **Stage Repeatability** - Sets the stage repeatability variable when computing the global optimization. This value is used to represent the repeatability of the microscope stage movement. It is used for determining the search space of the hill climbing algorithm.
 
-**Horizontal overlap** - Sets the horizontal overlap variable when computing the global optimization. This value is used to filter translations as good or bad. Good translations are used to identify the optimal starting position for the hill climbing algorithm. Setting this value can improve the accuracy of the image mosaic.
+> **Horizontal overlap** - Sets the horizontal overlap variable when computing the global optimization. This value is used to filter translations as good or bad. Good translations are used to identify the optimal starting position for the hill climbing algorithm. Setting this value can improve the accuracy of the image mosaic.
 
-**Vertical overlap** - Sets the vertical overlap variable when computing the global optimization. This value is used to filter translations as good or bad. Good translations are used to identify the optimal starting position for the hill climbing algorithm. Setting this value can improve the accuracy of the image mosaic.
+> **Vertical overlap** - Sets the vertical overlap variable when computing the global optimization. This value is used to filter translations as good or bad. Good translations are used to identify the optimal starting position for the hill climbing algorithm. Setting this value can improve the accuracy of the image mosaic.
 
-**Overlap uncertainty** - Sets the overlap uncertainty variable when computing the global optimization. This value is used to specify the range when filtering translations as good or bad. It is used in conjunction with the horizontal and vertical overlap variables.
+> **Overlap uncertainty** - Sets the overlap uncertainty variable when computing the global optimization. This value is used to specify the range when filtering translations as good or bad. It is used in conjunction with the horizontal and vertical overlap variables.
 
-**Stitching Program** - Selects which type of program to execute. 
-* Auto - Determine which program to use. First checks if FFTW is available, if it is not then it falls back to Java.
-* Java - Uses the pure java implementation. This version uses single precision values, but is not as accurate as FFTW and CUDA.
-* FFTW - Uses FFTW libraries.
-* CUDA - Uses NVIDIA CUDA GPUs.
+> **Stitching Program** - Selects which type of program to execute. 
+> * Auto - Determine which program to use. First checks if FFTW is available, if it is not then it falls back to Java.
+> * Java - Uses the pure java implementation. This version uses single precision values, but is not as accurate as FFTW and CUDA.
+> * FFTW - Uses FFTW libraries.
+> * CUDA - Uses NVIDIA CUDA GPUs.
 
 ***
 
 ##### Java Execution
 ![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/JavaWindow.png)
 
-**CPU worker threads** - Number of parallel workers to spawn (should not exceed number of phycial CPU cores)
+> **CPU worker threads** - Number of parallel workers to spawn (should not exceed number of phycial CPU cores)
 
 ***
 ##### FFTW Execution
 ![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/FftwWindow.png)
 
-**CPU worker threads** - Number of parallel workers to spawn (should not exceed number of phycial CPU cores)
+> **CPU worker threads** - Number of parallel workers to spawn (should not exceed number of phycial CPU cores)
 
-**FFTW Plan Type** - The type of FFTW plan to generate
-* Measure - Default, short creation time, usually ideal runtimes
-* Patient - Long planning time, more robust runtimes
-* Exhaustive - Very long planning time, most robust runtimes
+> **FFTW Plan Type** - The type of FFTW plan to generate
+> * Measure - Default, short creation time, usually ideal runtimes
+> * Patient - Long planning time, more robust runtimes
+> * Exhaustive - Very long planning time, most robust runtimes
 
-_Note: FFTW plans can be saved and reused to eliminate planning time._
+> _Note: FFTW plans can be saved and reused to eliminate planning time._
 
-**Save Plan?** - Saves the FFTW plan that is generated to file.
+> **Save Plan?** - Saves the FFTW plan that is generated to file.
 
-**Load Plan?** - Loads the FFTW plan from file.
+> **Load Plan?** - Loads the FFTW plan from file.
 
-**FFTW Library File** - Specifies the FFTW library file to load. 
-Example Files:
-* Windows: libfftw3.dll
-* Linux: libfftw3.so
-* Mac OSX: libfftw3.dylib
+> **FFTW Library File** - Specifies the FFTW library file to load. 
+> Example Files:
+> * Windows: libfftw3.dll
+> * Linux: libfftw3.so
+> * Mac OSX: libfftw3.dylib
 
-**Plan Location (or file)** - The location to load FFTW plans. If a file is specified, the file will be used when loading the plan. This path is also used for saving plans.
+> **Plan Location (or file)** - The location to load FFTW plans. If a file is specified, the file will be used when loading the plan. This path is also used for saving plans.
 
-_Note: [FFTW installation](https://github.com/NIST-ISG/MIST/wiki/MIST-Plugin-Installation#fftw-installation-on-unix-64-bit-mac-osxlinux)_
+> _Note: [FFTW installation](https://github.com/NIST-ISG/MIST/wiki/MIST-Plugin-Installation#fftw-installation-on-unix-64-bit-mac-osxlinux)_
 
 ***
 ##### CUDA Execution
 ![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/CudaWindow.png)
 
-**CPU worker threads** - Number of parallel workers to spawn (should not exceed number of phycial CPU cores)
+> **CPU worker threads** - Number of parallel workers to spawn (should not exceed number of phycial CPU cores)
 
-** Execute Device Query** - Queries for all GPUs installed on the system and prints the information to the log.
+> ** Execute Device Query** - Queries for all GPUs installed on the system and prints the information to the log.
 
-**Refresh Device Table** - Forces the table to re-query all GPUs and repopulate the table.
+> **Refresh Device Table** - Forces the table to re-query all GPUs and repopulate the table.
 
-**GPU Table** - Displays all available GPUs found on the machine. To use one (or more) GPUs, click the check box in the **Selected?** column.
-_Note: GPUs have limited memories, it is recommended to use GPUs with at least 1 GB of graphics memory depending on the size of the image grid._
+> **GPU Table** - Displays all available GPUs found on the machine. To use one (or more) GPUs, click the check box in the **Selected?** column.
+> _Note: GPUs have limited memories, it is recommended to use GPUs with at least 1 GB of graphics memory depending on the size of the image grid._
 
-_Note: [CUDA Installation](https://github.com/NIST-ISG/MIST/wiki/MIST-Plugin-Installation#cuda-installation)_
+> _Note: [CUDA Installation](https://github.com/NIST-ISG/MIST/wiki/MIST-Plugin-Installation#cuda-installation)_
 
 ***
 
 #### Help
 ![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/HelpWindow.png)
 
-**Log Level** - Sets the log level for the user interface and the stitching execution. 
-Possible Options:
-* None - No logging
-* Mandatory - Logs important information
-* Helpful - Logs helpful information
-* Info - Logs informative information
-* Verbose - Logs all information
+> **Log Level** - Sets the log level for the user interface and the stitching execution. 
+> Possible Options:
+> * None - No logging
+> * Mandatory - Logs important information
+> * Helpful - Logs helpful information
+> * Info - Logs informative information
+> * Verbose - Logs all information
 
-_Note: The lower logging stack includes the logging levels above. Example: Helpful, includes Mandatory._
+> _Note: The lower logging stack includes the logging levels above. Example: Helpful, includes Mandatory._
 
-** Debug Level** - Sets the debug level for the user interface and the stitching execution.
-Possible Options:
-* None - No debug logging
-* Mandatory - Logs important debug information
-* Helpful - Logs helpful debug information
-* Info - Logs informative debug information
-* Verbose - Logs all debug information
+> ** Debug Level** - Sets the debug level for the user interface and the stitching execution.
+> Possible Options:
+> * None - No debug logging
+> * Mandatory - Logs important debug information
+> * Helpful - Logs helpful debug information
+> * Info - Logs informative debug information
+> * Verbose - Logs all debug information
 
-_Note: The lower logging stack includes the logging levels above. Example: Helpful, includes Mandatory._
+> _Note: The lower logging stack includes the logging levels above. Example: Helpful, includes Mandatory._
 
-**Open Help (PDF)** - Opens this document in PDF format.
+> **Open Help (PDF)** - Opens this document in PDF format.
 
 ***
 ### MIST Status Frame
 ![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/MISTStatus.png)
  
-**Progress** - If timeslices are used, shows the current timeslice, total timeslices, and number of groups (if entered as a comma separated list in the input parameters).
+> **Progress** - If timeslices are used, shows the current timeslice, total timeslices, and number of groups (if entered as a comma separated list in the input parameters).
 
-**Progress bar** - Shows the % progress made for the current experiment.
+> **Progress bar** - Shows the % progress made for the current experiment.
 
-**Log Level** - Sets the log level for the user interface and the stitching execution. 
-Possible Options:
-* None - No logging
-* Mandatory - Logs important information
-* Helpful - Logs helpful information
-* Info - Logs informative information
-* Verbose - Logs all information
+> **Log Level** - Sets the log level for the user interface and the stitching execution. 
+> Possible Options:
+> * None - No logging
+> * Mandatory - Logs important information
+> * Helpful - Logs helpful information
+> * Info - Logs informative information
+> * Verbose - Logs all information
 
-_Note: The lower logging stack includes the logging levels above. Example: Helpful, includes Mandatory._
+> _Note: The lower logging stack includes the logging levels above. Example: Helpful, includes Mandatory._
 
-** Debug Level** - Sets the debug level for the user interface and the stitching execution.
-Possible Options:
-* None - No debug logging
-* Mandatory - Logs important debug information
-* Helpful - Logs helpful debug information
-* Info - Logs informative debug information
-* Verbose - Logs all debug information
+> ** Debug Level** - Sets the debug level for the user interface and the stitching execution.
+> Possible Options:
+> * None - No debug logging
+> * Mandatory - Logs important debug information
+> * Helpful - Logs helpful debug information
+> * Info - Logs informative debug information
+> * Verbose - Logs all debug information
 
-_Note: The lower logging stack includes the logging levels above. Example: Helpful, includes Mandatory._
+> _Note: The lower logging stack includes the logging levels above. Example: Helpful, includes Mandatory._
 
-**Cancel Execution** - Safely stops execution and releases used resources.
+> **Cancel Execution** - Safely stops execution and releases used resources.
 
 ***
 
