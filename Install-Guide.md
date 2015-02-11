@@ -36,7 +36,7 @@ Note: _64-bit Windows systems should be able to run the FFTW version without add
 2. Extract source code to directory (tar xzvf fftw-3.3.4.tar.gz)
 3. From a terminal locate source code and run the following commands:
 
-        ./configure --enable-shared --prefix=<Fiji.app directory>
+        ./configure --enable-shared
         make
         make install
         
