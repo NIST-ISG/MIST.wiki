@@ -38,7 +38,7 @@ Note: _64-bit Windows systems should be able to run the FFTW version without add
 
         ./configure --enable-shared
         make
-        make install
+        sudo make install
         
  (If configure fails, additional compilers and/or libraries may be needed)
 
