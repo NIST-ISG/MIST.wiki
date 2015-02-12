@@ -110,7 +110,6 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 > * relative-positions-{#}.txt
 > * relative-positions-no-optimization-{#}.txt
 > * hillclimb-startings-positions-{#}.txt
-
 >         {#} - The timeslice number (0 if no timeslices are used)
 
 > **Blending mode** - Selects the blending mode to be used for computing the mosaic image.
