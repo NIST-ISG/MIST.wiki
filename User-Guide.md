@@ -31,7 +31,7 @@ The MIST plugin consists of five tabs. Three of the tabs contain optional/advanc
 
 #### Input Parameters
 <!--- ![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/InputWindow.png)--->
-[[images/InputWindow.png)]]
+![](images/InputWindow.png)
 
 > **Save Params** Button - Saves all parameters in MIST to a file.
 
