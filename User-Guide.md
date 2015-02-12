@@ -98,7 +98,7 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 > * **{namePrefix}**stitched-**{#}**.tiff
 > * **{namePrefix}**statistics.txt
 
->         {namePrefix} - the prefix used in **Filename Prefix**
+>         {namePrefix} - the prefix used in "Filename Prefix"
 >         {#} - The timeslice number (0 if no timeslices are used)
 
 > **Filename Prefix** - The prefix given to output files.
