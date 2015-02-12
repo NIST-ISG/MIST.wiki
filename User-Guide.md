@@ -40,7 +40,7 @@ In this guide, we will go through setting up MIST to run one of the 5x5 image ti
 
 ### MIST Graphical User Interface
 
-The MIST plugin consists of five tabs. Three of the tabs contain optional/advanced parameters. Below, we outline each tab and discuss all the available parameters for each tab. All options labeled with an \* are required in order to start stitching. Each tab contains a **?** button. When clicked a local copy of this documentation is generated.
+The MIST plugin consists of five tabs. Below, we outline each tab and discuss all of the parameters. All options labeled with an \* are required in order to start stitching. Each tab contains a **?** button that, when clicked, generates a local copy of this documentation.
 
 ***
 
