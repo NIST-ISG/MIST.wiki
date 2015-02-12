@@ -21,7 +21,7 @@ Installing the plugin into [Fiji](http://fiji.sc/Fiji) is simplified using Fiji'
 
 
 # FFTW Installation
-FFTW (Fastest Fourer Transform in the West, http://fftw.org ) is a C implementation out of MIT that computes the Discrete Fourier transform. The plugin loads the library at run-time and uses the high performance FFTW functions in Java.
+FFTW (Fastest Fourer Transform in the West, http://fftw.org ) is a C implementation out of MIT that computes the discrete Fourier transform. The plugin loads the library at run-time and uses the high performance FFTW functions in Java.
 
 **Requirements:**
 
