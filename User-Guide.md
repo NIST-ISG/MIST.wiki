@@ -17,7 +17,7 @@
 
 ### Launching MIST
 
-1. Start Fiji. 
+1. Start Fiji.
 2. Click through the menus: _Plugins >> Stitching >> MIST_
 3. Click: _MIST_
 
@@ -25,12 +25,13 @@
 
 ### MIST Graphical User Interface
 
-The MIST plugin consists of five tabs. Three of the tabs contain optional/advanced parameters. Below, we outline each tab and discuss all the available parameters for each tab. All options labeled with an * are required in order to start stitching. Each tab contains a **?** button. When clicked a local copy of this documentation is generated.
+The MIST plugin consists of five tabs. Three of the tabs contain optional/advanced parameters. Below, we outline each tab and discuss all the available parameters for each tab. All options labeled with an \* are required in order to start stitching. Each tab contains a **?** button. When clicked a local copy of this documentation is generated.
 
 ***
 
 #### Input Parameters
-![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/InputWindow.png)
+<!--- ![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/InputWindow.png)--->
+[[images/InputWindow.png)]]
 
 > **Save Params** Button - Saves all parameters in MIST to a file.
 
@@ -146,7 +147,7 @@ The MIST plugin consists of five tabs. Three of the tabs contain optional/advanc
 
 > **Overlap uncertainty** - Sets the overlap uncertainty variable when computing the global optimization. This value is used to specify the range when filtering translations as good or bad. It is used in conjunction with the horizontal and vertical overlap variables.
 
-> **Stitching Program** - Selects which type of program to execute. 
+> **Stitching Program** - Selects which type of program to execute.
 > * Auto - Determine which program to use. First checks if FFTW is available, if it is not then it falls back to Java.
 > * Java - Uses the pure java implementation. This version uses single precision values, but is not as accurate as FFTW and CUDA.
 > * FFTW - Uses FFTW libraries.
@@ -176,7 +177,7 @@ The MIST plugin consists of five tabs. Three of the tabs contain optional/advanc
 
 > **Load Plan?** - Loads the FFTW plan from file.
 
-> **FFTW Library File** - Specifies the FFTW library file to load. 
+> **FFTW Library File** - Specifies the FFTW library file to load.
 > Example Files:
 > * Windows: libfftw3.dll
 > * Linux: libfftw3.so
@@ -206,7 +207,7 @@ The MIST plugin consists of five tabs. Three of the tabs contain optional/advanc
 #### Help
 ![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/HelpWindow.png)
 
-> **Log Level** - Sets the log level for the user interface and the stitching execution. 
+> **Log Level** - Sets the log level for the user interface and the stitching execution.
 > Possible Options:
 > * None - No logging
 > * Mandatory - Logs important information
@@ -231,12 +232,12 @@ The MIST plugin consists of five tabs. Three of the tabs contain optional/advanc
 ***
 ### MIST Status Frame
 ![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/MISTStatus.png)
- 
+
 > **Progress** - If timeslices are used, shows the current timeslice, total timeslices, and number of groups (if entered as a comma separated list in the input parameters).
 
 > **Progress bar** - Shows the % progress made for the current experiment.
 
-> **Log Level** - Sets the log level for the user interface and the stitching execution. 
+> **Log Level** - Sets the log level for the user interface and the stitching execution.
 > Possible Options:
 > * None - No logging
 > * Mandatory - Logs important information
