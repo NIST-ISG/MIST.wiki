@@ -84,7 +84,7 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 > \* **Grid Height** - The number of images in a column. (The number of rows, the height of the image grid)
 
 > **Timeslices** - The number of timeslices to stitch. Leave this field blank to stitch all timeslices. To stitch timeslices you must add the spcial format text **{ttt}** to the **File Pattern**. This input supports a comma separated list and/or a range using a '-'.
->          Example: 1-25,35,45 = stitches timeslices 1 through 25, 35, and 45.
+>          Example: "1-25,35,45" stitches timeslices 1 through 25, 35, and 45.
 ***
 
 #### Output Parameters
