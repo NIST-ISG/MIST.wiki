@@ -110,6 +110,7 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 > * relative-positions-{#}.txt
 > * relative-positions-no-optimization-{#}.txt
 > * hillclimb-startings-positions-{#}.txt
+
 >         {#} - The timeslice number (0 if no timeslices are used)
 
 > **Blending mode** - Selects the blending mode to be used for computing the mosaic image.
@@ -128,7 +129,7 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 
 > **Preview Mosaic With No Overlap** - Opens the image mosaic into Fiji assuming 0% overlap.
 
-> **Warning**: _Large image grids can cause out of memory errors. If the number of pixels in the image exceeds 2147483647, then the image must be exported using an alternative method. (imagePixelWidth*imagePixelHeight < 2147483647)_
+> **Warning**: _Large image grids can cause out of memory errors. If the number of pixels in the image exceeds 2147483647, then the mosaic image must be exported using an alternative method. (imagePixelWidth*imagePixelHeight < 2147483647)_
 
 ***
 
@@ -171,13 +172,13 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 ##### Java Execution
 ![](images/JavaWindow.png)
 
-> **CPU worker threads** - Number of parallel workers to spawn (should not exceed number of phycial CPU cores)
+> **CPU worker threads** - Number of parallel workers to spawn (should not exceed number of CPU cores)
 
 ***
 ##### FFTW Execution
 ![](images/FftwWindow.png)
 
-> **CPU worker threads** - Number of parallel workers to spawn (should not exceed number of phycial CPU cores)
+> **CPU worker threads** - Number of parallel workers to spawn (should not exceed number of CPU cores)
 
 > **FFTW Plan Type** - The type of FFTW plan to generate
 > * Measure - Default, short creation time, usually ideal runtimes
@@ -192,19 +193,19 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 
 > **FFTW Library File** - Specifies the FFTW library file to load.
 > Example Files:
-> * Windows: libfftw3.dll
-> * Linux: libfftw3.so
-> * Mac OSX: libfftw3.dylib
+> * Windows: libfftw3.dll (this library is packaged with MIST in the "Fiji.app/lib/fftw" directory)
+> * Linux: libfftw3.so (default installation location "/usr/local/lib")
+> * Mac OSX: libfftw3.dylib (default installation location "/usr/local/lib")
 
 > **Plan Location (or file)** - The location to load FFTW plans. If a file is specified, the file will be used when loading the plan. This path is also used for saving plans.
 
-> _Note: [FFTW installation](https://github.com/NIST-ISG/MIST/wiki/MIST-Plugin-Installation#fftw-installation-on-unix-64-bit-mac-osxlinux)_
+> _Note: [FFTW installation instructions](https://github.com/NIST-ISG/MIST/wiki/MIST-Plugin-Installation#fftw-installation-on-unix-64-bit-mac-osxlinux)_
 
 ***
 ##### CUDA Execution
 ![](images/CudaWindow.png)
 
-> **CPU worker threads** - Number of parallel workers to spawn (should not exceed number of phycial CPU cores)
+> **CPU worker threads** - Number of parallel workers to spawn (should not exceed number of CPU cores)
 
 > **Execute Device Query** - Queries for all GPUs installed on the system and prints the information to the log.
 
@@ -213,7 +214,7 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 > **GPU Table** - Displays all available GPUs found on the machine. To use one (or more) GPUs, click the check box in the **Selected?** column.
 > _Note: GPUs have limited memories, it is recommended to use GPUs with at least 1 GB of graphics memory depending on the size of the image grid._
 
-> _Note: [CUDA Installation](https://github.com/NIST-ISG/MIST/wiki/MIST-Plugin-Installation#cuda-installation)_
+> _Note: [CUDA Installation instructions](https://github.com/NIST-ISG/MIST/wiki/MIST-Plugin-Installation#cuda-installation)_
 
 ***
 
