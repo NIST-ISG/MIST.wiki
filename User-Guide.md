@@ -30,7 +30,6 @@ The MIST plugin consists of five tabs. Three of the tabs contain optional/advanc
 ***
 
 #### Input Parameters
-<!--- ![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/InputWindow.png)--->
 ![](images/InputWindow.png)
 
 > **Save Params** Button - Saves all parameters in MIST to a file.
@@ -74,7 +73,7 @@ The MIST plugin consists of five tabs. Three of the tabs contain optional/advanc
 ***
 
 #### Output Parameters
-![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/OutputWindow.png)
+![](images/OutputWindow.png)
 
 > **Use Image Directory as Output Directory** - Sets the output directory to be the same as the input directory.
 
@@ -120,7 +119,7 @@ The MIST plugin consists of five tabs. Three of the tabs contain optional/advanc
 ***
 
 #### Subgrid Parameters
-![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/SubgridWindow.png)
+![](images/SubgridWindow.png)
 
 > **Use full grid** - Updates the subgrid to use the full grid of images.
 
@@ -135,7 +134,7 @@ The MIST plugin consists of five tabs. Three of the tabs contain optional/advanc
 ***
 
 #### Advanced Parameters (optional)
-![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/AdvancedWindow.png)
+![](images/AdvancedWindow.png)
 
 > **Number of FFT Peaks** - Specifies the number of peaks to check when computing the phase correlation image alignment method. We have determined that modifying this value can yield more accurate pre-optimization displacements. This value should not exceed 10. (Default: 2)
 
@@ -156,13 +155,13 @@ The MIST plugin consists of five tabs. Three of the tabs contain optional/advanc
 ***
 
 ##### Java Execution
-![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/JavaWindow.png)
+![](images/JavaWindow.png)
 
 > **CPU worker threads** - Number of parallel workers to spawn (should not exceed number of phycial CPU cores)
 
 ***
 ##### FFTW Execution
-![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/FftwWindow.png)
+![](images/FftwWindow.png)
 
 > **CPU worker threads** - Number of parallel workers to spawn (should not exceed number of phycial CPU cores)
 
@@ -189,7 +188,7 @@ The MIST plugin consists of five tabs. Three of the tabs contain optional/advanc
 
 ***
 ##### CUDA Execution
-![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/CudaWindow.png)
+![](images/CudaWindow.png)
 
 > **CPU worker threads** - Number of parallel workers to spawn (should not exceed number of phycial CPU cores)
 
@@ -205,7 +204,7 @@ The MIST plugin consists of five tabs. Three of the tabs contain optional/advanc
 ***
 
 #### Help
-![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/HelpWindow.png)
+![](images/HelpWindow.png)
 
 > **Log Level** - Sets the log level for the user interface and the stitching execution.
 > Possible Options:
@@ -231,7 +230,7 @@ The MIST plugin consists of five tabs. Three of the tabs contain optional/advanc
 
 ***
 ### MIST Status Frame
-![](https://github.com/NIST-ISG/MIST/blob/master/screenshots/MISTStatus.png)
+![](images/MISTStatus.png)
 
 > **Progress** - If timeslices are used, shows the current timeslice, total timeslices, and number of groups (if entered as a comma separated list in the input parameters).
 
