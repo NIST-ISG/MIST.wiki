@@ -35,7 +35,7 @@ In this guide, we will go through setting up MIST to run one of the 5x5 image ti
 6. Select Output tab and update **Output Directory**, **Metadata Directory**, and **Display Stitched Image**
 7. To check your parameters, select **Preview Mosaic With No Overlap**
 8. Click **Begin Stitching** to launch
-9. Compare stitched image to reference shipped with the dataset
+9. Compare the new stitched image to reference stitched image shipped with the dataset
   1. Open "\<extractionPath\>\Small_Fluorescent_Test_Dataset\stitched-image\img-stitched-0.tif" in Fiji.
   2. Check that the new stitched image is the same dimensions as the reference
   3. Perform a pixel-wise comparison 
