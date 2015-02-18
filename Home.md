@@ -6,7 +6,7 @@ This work concerns a stitching algorithm for large two dimensional image collect
 
 This method is validated on large sparse images with reference datasets, generated for computing the stitching errors on the assembled mosaic.
 
-The software contains a scalable hybrid CPU-GPU implementation that processes image sets at near interactive rates. The implementation scaled well with both image sizes and the number of CPU cores and GPU cards in a machine. To enable hybrid execution you must install the CUDA toolkit and have CUDA-enabled NVIDIA GPU card(s). See [Installation Guide](https://github.com/NIST-ISG/MIST/wiki/Fiji-Installation) for detailed instructions.
+The software contains a scalable hybrid CPU-GPU implementation that processes image sets at near interactive rates. The implementation scaled well with both image sizes and the number of CPU cores and GPU cards in a machine. To enable hybrid execution you must install the CUDA toolkit and have CUDA-enabled NVIDIA GPU card(s). See [Installation Guide](https://github.com/NIST-ISG/MIST/wiki/Install-Guide) for detailed instructions.
 
 # Quick Navigation
 
