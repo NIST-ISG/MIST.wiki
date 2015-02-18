@@ -40,10 +40,7 @@ In this guide, we will go through setting up MIST to run one of the 5x5 image ti
   2. Check that the new stitched image is the same dimensions as the reference
   3. Perform a pixel-wise comparison 
     1. Fiji>>Process>>Image Calculator
-    2. Select the new stitched image as "Image1" 
-    3. Select "Difference" as the "Operation"
-    4. Select the reference stitched image as "Image2"
-    5. Resulting image should contain all zeros
+    2. Select new stitched image "Difference" reference stitched image
 
 ***
 
