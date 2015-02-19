@@ -27,7 +27,7 @@
 
 In this section, we will walk through setting up running MIST on one of the 5x5 image tile datasets in order to validate that the plugin is installed correctly.
 
-1. Download test images: [Cy5_ImageTiles.zip ~ 54 MB] (../testdata/Small_Fluorescent_Test_Dataset.zip)
+1. Download test images: [Cy5_ImageTiles.zip ~ 54 MB] (testdata/Small_Fluorescent_Test_Dataset.zip)
 2. Extract Cy5_ImageTiles.zip into a directory
 3. [Launch MIST plugin from Fiji](#launching-mist)
 4. Select **Load Params** and open '\<extractionPath\>\Small_Fluorescent_Test_Dataset\stitching-params.txt'
