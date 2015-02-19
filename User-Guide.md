@@ -30,19 +30,19 @@ In this section, we will walk through setting up running MIST on one of the 5x5 
 1. Download test images: [Cy5_ImageTiles.zip ~ 54 MB] (../testdata/Small_Fluorescent_Test_Dataset.zip)
 2. Extract Cy5_ImageTiles.zip into a directory
 3. [Launch MIST plugin from Fiji](#launching-mist)
-4. Select **Load Params** and open "\<extractionPath\>\Small_Fluorescent_Test_Dataset\stitching-params.txt"
-5. To manually enter parameters (avoiding **Load Params**) enter the folllowing values into the Input Tab
-  1. **Filename Pattern Type**: "Row-Column"
-  2. **Filename Pattern**: "img_r{rrr}_c{ccc}.tif"
-  3. **Starting Point**: "Upper Left"
-  4. **Grid Width**: "5"
-  5. **Grid Height**: "5"
-6. Modify **Image Directory** to "\<extractionPath\>\Small_Fluorescent_Test_Dataset\image-tiles"
+4. Select **Load Params** and open '\<extractionPath\>\Small_Fluorescent_Test_Dataset\stitching-params.txt'
+5. To manually enter parameters (avoiding **Load Params**) enter the following values into the Input Tab
+  1. **Filename Pattern Type**: 'Row-Column'
+  2. **Filename Pattern**: 'img_r{rrr}_c{ccc}.tif'
+  3. **Starting Point**: 'Upper Left'
+  4. **Grid Width**: '5'
+  5. **Grid Height**: '5'
+6. Modify **Image Directory** to '\<extractionPath\>\Small_Fluorescent_Test_Dataset\image-tiles'
 7. Select Output tab and update **Output Directory**, **Metadata Directory**, and **Display Stitched Image** options
 8. To check the parameters defining the image grid, select **Preview Mosaic With No Overlap**
 9. Click **Begin Stitching** to launch
 10. Compare the newly generated stitched image to reference stitched image shipped with the dataset
-  1. Open "\<extractionPath\>\Small_Fluorescent_Test_Dataset\stitched-image\img-stitched-0.tif" in Fiji.
+  1. Open '\<extractionPath\>\Small_Fluorescent_Test_Dataset\stitched-image\img-stitched-0.tif' in Fiji.
   2. Check that the new stitched image has the same dimensions as the reference
   3. Perform a pixel-wise comparison between the stitched images
     1. Fiji>>Process>>Image Calculator
