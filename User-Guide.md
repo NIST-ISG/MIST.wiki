@@ -30,11 +30,17 @@ In this guide, we will go through setting up MIST to run one of the 5x5 image ti
 1. Download [Cy5_ImageTiles.zip ~ 54 MB] (../testdata/Small_Fluorescent_Test_Dataset.zip)
 2. Extract Cy5_ImageTiles.zip to a directory
 3. [Launch MIST plugin from Fiji](#launching-mist)
-4. Select **Load Params** and open "extractionPath\Small_Fluorescent_Test_Dataset\stitching-params.txt"
-6. Modify **Image Directory** to "extractionPath\Small_Fluorescent_Test_Dataset\image-tiles"
-7. Select Output tab and update **Output Directory**, **Metadata Directory**, and **Display Stitched Image**
-8. To check your parameters, select **Preview Mosaic With No Overlap**
-6. Click **Begin Stitching** to launch
+4. Select **Load Params** and open "\<extractionPath\>\Small_Fluorescent_Test_Dataset\stitching-params.txt"
+5. Modify **Image Directory** to "\<extractionPath\>\Small_Fluorescent_Test_Dataset\image-tiles"
+6. Select Output tab and update **Output Directory**, **Metadata Directory**, and **Display Stitched Image**
+7. To check your parameters, select **Preview Mosaic With No Overlap**
+8. Click **Begin Stitching** to launch
+9. Compare the new stitched image to reference stitched image shipped with the dataset
+  1. Open "\<extractionPath\>\Small_Fluorescent_Test_Dataset\stitched-image\img-stitched-0.tif" in Fiji.
+  2. Check that the new stitched image is the same dimensions as the reference
+  3. Perform a pixel-wise comparison 
+    1. Fiji>>Process>>Image Calculator
+    2. The operation new stitched image "Difference" reference stitched image should produce an image containing all zeros when using loaded parameters.
 
 ***
 
