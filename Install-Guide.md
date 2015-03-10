@@ -39,10 +39,10 @@ Note: _64-bit Windows systems should be able to run the FFTW version without add
         ./configure --enable-shared
         make
         sudo make install
-        
+
  (If configure fails, additional compilers and/or libraries may be needed)
 
-4. Launch the Fiji MIST plugin 
+4. Launch the Fiji MIST plugin
 5. Specify the FFTW library file in the _Advanced FFTW Options_ [FFTW options user guide](https://github.com/NIST-ISG/MIST/wiki/User-Guide#fftw-execution)  (default FFTW installation location is in /usr/local/lib)
   1. Linux library name example: _libfftw3.so_ (or similar)
   2. MacOSX library name example: _libfftw3.dylib_ (or similar)
@@ -50,7 +50,7 @@ Note: _64-bit Windows systems should be able to run the FFTW version without add
 
 # CUDA Installation
 
-CUDA is the Compute Unified Device Architecture and is a language developed by NVIDIA. It is used to execute code on NVIDIA GPUs to obtain high performance. 
+CUDA is the Compute Unified Device Architecture and is a language developed by NVIDIA. It is used to execute code on NVIDIA GPUs to obtain high performance.
 
 **Requirements:**
 
@@ -58,11 +58,13 @@ CUDA is the Compute Unified Device Architecture and is a language developed by N
 2. CUDA toolkit version 5.0
 3. Fiji 64-bit
 
+Once the CUDA toolkit is installed a computer restart might be required before stitching can take advantage of your GPU.
+
 ### CUDA Toolkit installation on Windows/Linux/MacOSX
 
 1. Download CUDA toolkit v5.0 for the appropriate operating system version [CUDA Toolkit 5.0](https://developer.nvidia.com/cuda-toolkit-50-archive)
 2. Install the CUDA Tookit
-  1. For Windows: Launch the executable and complete the installation 
+  1. For Windows: Launch the executable and complete the installation
   2. For MacOSX: [Toolkit MacOSX installation guide](http://docs.nvidia.com/cuda/cuda-getting-started-guide-for-mac-os-x/index.html#axzz34MbYZuma)
   3. For Linux: [Toolkit Linux installation guide](http://docs.nvidia.com/cuda/cuda-getting-started-guide-for-linux/index.html#axzz34MbYZuma)
 3. Restart/Open Fiji
