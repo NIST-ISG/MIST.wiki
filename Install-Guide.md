@@ -76,5 +76,6 @@ Once the CUDA toolkit is installed a computer restart might be required before s
   1. For Windows: Launch the executable and complete the installation
   2. For MacOSX: [Toolkit MacOSX installation guide](http://docs.nvidia.com/cuda/cuda-getting-started-guide-for-mac-os-x/index.html#axzz34MbYZuma)
   3. For Linux: [Toolkit Linux installation guide](http://docs.nvidia.com/cuda/cuda-getting-started-guide-for-linux/index.html#axzz34MbYZuma)
-3. Restart/Open Fiji
-4. CUDA option should be available in the MIST plugin.
+3. Restart your computer
+4. Restart/Open Fiji
+5. CUDA option should be available in the MIST plugin.
