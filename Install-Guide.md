@@ -25,7 +25,7 @@ FFTW (Fastest Fourer Transform in the West, http://fftw.org ) is a C implementat
 
 **Requirements:**
 
-1. Fiji 64-bit
+1. Fiji (64-bit version)
 
 
 Note: _64-bit Windows systems should be able to run the FFTW version without additional setup._
@@ -48,6 +48,15 @@ Note: _64-bit Windows systems should be able to run the FFTW version without add
   2. MacOSX library name example: _libfftw3.dylib_ (or similar)
 6. You should now be able to launch MIST using FFTW
 
+## FFTW Installation using MacPorts
+
+1. From the command-line: `sudo port install fftw-3`
+2. Launch the Fiji MIST plugin
+3. Specify the FFTW library file in the _Advanced FFTW Options_ [FFTW options user guide](https://github.com/NIST-ISG/MIST/wiki/User-Guide#fftw-execution)  (default FFTW installation location is in /usr/local/lib)
+  1. Linux library name example: _libfftw3.so_ (or similar)
+  2. MacOSX library name example: _libfftw3.dylib_ (or similar)
+4. You should now be able to launch MIST using FFTW
+
 # CUDA Installation
 
 CUDA is the Compute Unified Device Architecture and is a language developed by NVIDIA. It is used to execute code on NVIDIA GPUs to obtain high performance.
@@ -60,7 +69,7 @@ CUDA is the Compute Unified Device Architecture and is a language developed by N
 
 Once the CUDA toolkit is installed a computer restart might be required before stitching can take advantage of your GPU.
 
-### CUDA Toolkit installation on Windows/Linux/MacOSX
+### CUDA Toolkit v5.0 installation on Windows/Linux/MacOSX
 
 1. Download CUDA toolkit v5.0 for the appropriate operating system version [CUDA Toolkit 5.0](https://developer.nvidia.com/cuda-toolkit-50-archive)
 2. Install the CUDA Tookit
