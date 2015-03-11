@@ -64,14 +64,14 @@ CUDA is the Compute Unified Device Architecture and is a language developed by N
 **Requirements:**
 
 1. NVIDIA GPU installed on your system
-2. CUDA toolkit version 5.0
+2. CUDA toolkit version 6.5
 3. Fiji 64-bit
 
 Once the CUDA toolkit is installed a computer restart might be required before stitching can take advantage of your GPU.
 
-### CUDA Toolkit v5.0 installation on Windows/Linux/MacOSX
+### CUDA Toolkit v6.5 installation on Windows/Linux/MacOSX
 
-1. Download CUDA toolkit v5.0 for the appropriate operating system version [CUDA Toolkit 5.0](https://developer.nvidia.com/cuda-toolkit-50-archive)
+1. Download CUDA toolkit v6.5 for the appropriate operating system version [CUDA Toolkit 6.5](http://nvidia.com/getcuda)
 2. Install the CUDA Tookit
   1. For Windows: Launch the executable and complete the installation
   2. For MacOSX: [Toolkit MacOSX installation guide](http://docs.nvidia.com/cuda/cuda-getting-started-guide-for-mac-os-x/index.html#axzz34MbYZuma)
