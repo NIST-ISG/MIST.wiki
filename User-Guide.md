@@ -47,7 +47,7 @@ In this section, we will walk through setting up running MIST on one of the 5x5 
   3. Perform a pixel-wise comparison between the stitched images
     1. Fiji>>Process>>Image Calculator
     2. The operation new stitched image "Difference" reference stitched image should produce an image containing all zeros when using loaded parameters.
-  4. (Optional) Use a diff utility to compare "global-positions-0.txt' files. This file contains the global positions of each image tile in the grid. The reference global positions file shipped with the test data at '\stitched-image\global-positions-0.txt' and the newly generated one should have been saved in the stitching metadata directory specified before launching MIST. 
+
 
 ***
 
