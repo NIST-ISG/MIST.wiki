@@ -212,7 +212,7 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 
 > **Plan Location (or file)** - The location to load FFTW plans. If a file is specified, the file will be used when loading the plan. This path is also used for saving plans.
 
-> _Note: [FFTW installation instructions](https://github.com/NIST-ISG/MIST/wiki/MIST-Plugin-Installation#fftw-installation-on-unix-64-bit-mac-osxlinux)_
+> _Note: [FFTW installation instructions](https://github.com/NIST-ISG/MIST/wiki/Install-Guide#fftw-installation)_
 
 ***
 ##### CUDA Execution
