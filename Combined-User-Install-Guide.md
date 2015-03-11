@@ -13,7 +13,6 @@
     3. [CUDA Execution](#cuda-execution)
   5. [Help](#help)
 3. [MIST Status Frame](#mist-status-frame)
-4. [MIST Plugin Installation](#mist-plugin-installation)
 
 ***
 
@@ -48,7 +47,7 @@ In this section, we will walk through setting up running MIST on one of the 5x5 
   3. Perform a pixel-wise comparison between the stitched images
     1. Fiji>>Process>>Image Calculator
     2. The operation new stitched image "Difference" reference stitched image should produce an image containing all zeros when using loaded parameters.
-  4. (Optional) Use a diff utility to compare "global-positions-0.txt' files. This file contains the global positions of each image tile in the grid. The reference global positions file shipped with the test data at '\stitched-image\global-positions-0.txt' and the newly generated one should have been saved in the stitching metadata directory specified before launching MIST.
+
 
 ***
 
@@ -59,8 +58,6 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 ***
 
 #### Input Parameters
-<!-- ![](images/InputWindow.png) -->
-
 > **Save Params** Button - Saves all parameters in MIST to a file.
 
 > **Begin Stitching** Button - Launches the stitching experiment.
@@ -102,7 +99,6 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 ***
 
 #### Output Parameters
-<!-- ![](images/OutputWindow.png) -->
 
 > **Use Image Directory as Output Directory** - Sets the output directory to be the same as the input directory.
 
@@ -148,8 +144,6 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 ***
 
 #### Subgrid Parameters
-<!-- ![](images/SubgridWindow.png)  -->
-
 > **Use full grid** - Updates the subgrid to use the full grid of images.
 
 > **Start Col** - The start column for the subgrid.
@@ -163,8 +157,6 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 ***
 
 #### Advanced Parameters (optional)
-<!-- ![](images/AdvancedWindow.png) -->
-
 > **Number of FFT Peaks** - Specifies the number of peaks to check when computing the phase correlation image alignment method. We have determined that modifying this value can yield more accurate pre-optimization displacements. This value should not exceed 10. (Default: 2)
 
 > **Stage Repeatability** - Sets the stage repeatability variable when computing the global optimization. This value is used to represent the repeatability of the microscope stage movement. It is used for determining the search space of the hill climbing algorithm.
@@ -184,14 +176,10 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 ***
 
 ##### Java Execution
-<!-- ![](images/JavaWindow.png) -->
-
 > **CPU worker threads** - Number of parallel workers to spawn (should not exceed number of CPU cores)
 
 ***
 ##### FFTW Execution
-<!--![](images/FftwWindow.png) -->
-
 > **CPU worker threads** - Number of parallel workers to spawn (should not exceed number of CPU cores)
 
 > **FFTW Plan Type** - The type of FFTW plan to generate
@@ -213,12 +201,10 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 
 > **Plan Location (or file)** - The location to load FFTW plans. If a file is specified, the file will be used when loading the plan. This path is also used for saving plans.
 
-> _Note: [FFTW installation instructions](#fftw-installation-on-unix-64-bit-mac-osxlinux)_
+> _Note: [FFTW installation instructions](#fftw-installation)_
 
 ***
 ##### CUDA Execution
-<!-- ![](images/CudaWindow.png) -->
-
 > **CPU worker threads** - Number of parallel workers to spawn (should not exceed number of CPU cores)
 
 > **Execute Device Query** - Queries for all GPUs installed on the system and prints the information to the log.
@@ -233,8 +219,6 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 ***
 
 #### Help
-<!-- ![](images/HelpWindow.png) -->
-
 > **Log Level** - Sets the log level for the user interface and the stitching execution.
 > Possible Options:
 > * None - No logging
@@ -259,8 +243,6 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 
 ***
 ### MIST Status Frame
-<!-- ![](images/MISTStatus.png) -->
-
 > **Progress** - If timeslices are used, shows the current timeslice, total timeslices, and number of groups (if entered as a comma separated list in the input parameters).
 
 > **Progress bar** - Shows the % progress made for the current experiment.
@@ -291,7 +273,6 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 
 \* - required in order to start stitching
 
-***
 
 # MIST Plugin Installation
 
@@ -300,65 +281,77 @@ Installing the plugin into [Fiji](http://fiji.sc/Fiji) is simplified using Fiji'
 
 ### Update Site Installation
 
-> 1. Open Fiji
-> 2. Help >> Update Fiji
-> 3. Manage update sites
-> 4. Activate **MIST** by selecting check box
-> 5. Close and Apply Changes
-> 6. Plugin is installed in Plugin >> Stitching >> MIST
+1. Open Fiji
+2. Help >> Update Fiji
+3. Manage update sites
+4. Activate **MIST** by selecting check box
+5. Close and Apply Changes
+6. Plugin is installed in Plugin >> Stitching >> MIST
 
 ### Manual Installation
 
-> 1. Download the latest version of the MIST plugin from [LINK TO ZIP]
-> 2. Extract the contents of the zip file into your Fiji.app folder
-> 3. Restart Fiji
-> 4. Plugin is installed in Plugins >> Stitching >> MIST
+1. Download the latest version of the MIST plugin from [LINK TO ZIP]
+2. Extract the contents of the zip file into your Fiji.app folder
+3. Restart Fiji
+4. Plugin is installed in Plugins >> Stitching >> MIST
 
 
 # FFTW Installation
-> FFTW (Fastest Fourer Transform in the West, http://fftw.org ) is a C implementation out of MIT that computes the discrete Fourier transform. The plugin loads the library at run-time and uses the high performance FFTW functions in Java.
+FFTW (Fastest Fourer Transform in the West, http://fftw.org ) is a C implementation out of MIT that computes the discrete Fourier transform. The plugin loads the library at run-time and uses the high performance FFTW functions in Java.
 
-> **Requirements:**
+**Requirements:**
 
-> 1. Fiji 64-bit
+1. Fiji (64-bit version)
 
 
-> Note: _64-bit Windows systems should be able to run the FFTW version without additional setup._
+Note: _64-bit Windows systems should be able to run the FFTW version without additional setup._
 
 ## FFTW Installation on Unix (64-bit Mac OSX/Linux)
 
-> 1. Download fftw-3.3.4.tar.gz from http://www.fftw.org/download.html
-> 2. Extract source code to directory (tar xzvf fftw-3.3.4.tar.gz)
-> 3. From a terminal locate source code and run the following commands:
+1. Download fftw-3.3.4.tar.gz from http://www.fftw.org/download.html
+2. Extract source code to directory (tar xzvf fftw-3.3.4.tar.gz)
+3. From a terminal locate source code and run the following commands:
 
         ./configure --enable-shared
         make
         sudo make install
 
-> (If configure fails, additional compilers and/or libraries may be needed)
+ (If configure fails, additional compilers and/or libraries may be needed)
 
-> 4. Launch the Fiji MIST plugin
-> 5. Specify the FFTW library file in the _Advanced FFTW Options_ [FFTW options user guide](#fftw-execution)  (default FFTW installation location is in /usr/local/lib)
->   1. Linux library name example: _libfftw3.so_ (or similar)
->   2. MacOSX library name example: _libfftw3.dylib_ (or similar)
-> 6. You should now be able to launch MIST using FFTW
+4. Launch the Fiji MIST plugin
+5. Specify the FFTW library file in the _Advanced FFTW Options_ [FFTW options user guide](#fftw-execution)  (default FFTW installation location is in /usr/local/lib)
+  1. Linux library name example: _libfftw3.so_ (or similar)
+  2. MacOSX library name example: _libfftw3.dylib_ (or similar)
+6. You should now be able to launch MIST using FFTW
+
+## FFTW Installation using MacPorts
+
+1. From the command-line: `sudo port install fftw-3`
+2. Launch the Fiji MIST plugin
+3. Specify the FFTW library file in the _Advanced FFTW Options_ [FFTW options user guide](#fftw-execution)  (default FFTW installation location is in /usr/local/lib)
+  1. Linux library name example: _libfftw3.so_ (or similar)
+  2. MacOSX library name example: _libfftw3.dylib_ (or similar)
+4. You should now be able to launch MIST using FFTW
 
 # CUDA Installation
 
-> CUDA is the Compute Unified Device Architecture and is a language developed by NVIDIA. It is used to execute code on NVIDIA GPUs to obtain high performance.
+CUDA is the Compute Unified Device Architecture and is a language developed by NVIDIA. It is used to execute code on NVIDIA GPUs to obtain high performance.
 
-> **Requirements:**
+**Requirements:**
 
-> 1. NVIDIA GPU installed on your system
-> 2. CUDA toolkit version 5.0
-> 3. Fiji 64-bit
+1. NVIDIA GPU installed on your system
+2. CUDA toolkit version 6.5
+3. Fiji 64-bit
 
-### CUDA Toolkit installation on Windows/Linux/MacOSX
+Once the CUDA toolkit is installed a computer restart might be required before stitching can take advantage of your GPU.
 
-> 1. Download CUDA toolkit v5.0 for the appropriate operating system version [CUDA Toolkit 5.0](https://developer.nvidia.com/cuda-toolkit-50-archive)
-> 2. Install the CUDA Tookit
->   1. For Windows: Launch the executable and complete the installation
->   2. For MacOSX: [Toolkit MacOSX installation guide](http://docs.nvidia.com/cuda/cuda-getting-started-guide-for-mac-os-x/index.html#axzz34MbYZuma)
->   3. For Linux: [Toolkit Linux installation guide](http://docs.nvidia.com/cuda/cuda-getting-started-guide-for-linux/index.html#axzz34MbYZuma)
-> 3. Restart/Open Fiji
-> 4. CUDA option should be available in the MIST plugin.
+### CUDA Toolkit v6.5 installation on Windows/Linux/MacOSX
+
+1. Download CUDA toolkit v6.5 for the appropriate operating system version [CUDA Toolkit 6.5](http://nvidia.com/getcuda)
+2. Install the CUDA Tookit
+  1. For Windows: Launch the executable and complete the installation
+  2. For MacOSX: [Toolkit MacOSX installation guide](http://docs.nvidia.com/cuda/cuda-getting-started-guide-for-mac-os-x/index.html#axzz34MbYZuma)
+  3. For Linux: [Toolkit Linux installation guide](http://docs.nvidia.com/cuda/cuda-getting-started-guide-for-linux/index.html#axzz34MbYZuma)
+3. Restart your computer
+4. Open Fiji and run MIST plugin
+5. CUDA option should be available in the MIST plugin.
