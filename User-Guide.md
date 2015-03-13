@@ -66,9 +66,9 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 
 > **Load Params** Button - Loads parameters from a file. Note: _Supports loading the statistics file that is generated after each experiment._
 
-> \* **File Pattern Type** - Used to specify the type of file pattern. Possible options: **Sequential** and **Row-Column**.
+> \* **Filename Pattern Type** - Used to specify the type of file pattern. Possible options: **Sequential** and **Row-Column**. We support all filename types that ImageJ supports. For a list of supported types, please refer to [ImageJ User Guide](http://rsb.info.nih.gov/ij/docs/guide/146-7.html).
 
-> \* **File Pattern** - Used to load images from a directory. Changes based on the **File Pattern Type**
+> \* **Filename Pattern** - Used to load images from a directory. Changes based on the **File Pattern Type**
 > * If the **File Pattern Type** = **Sequential**, then the **File Pattern** expects sequential style numbering.
 
 >         Example 1: Img_pos0001_c01.tif = Img_pos{pppp}_c01.tif
