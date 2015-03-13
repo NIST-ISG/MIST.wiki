@@ -27,22 +27,22 @@
 
 In this section, we will walk through setting up running MIST on one of the 5x5 image tile datasets in order to validate that the plugin is installed correctly.
 
-1. Download test images: [Cy5_ImageTiles.zip ~ 54 MB] (testdata/Small_Fluorescent_Test_Dataset.zip)
+1. Download test images: [Cy5_ImageTiles.zip ~ 54 MB](testdata/Small_Fluorescent_Test_Dataset.zip)
 2. Extract Cy5_ImageTiles.zip into a directory
 3. [Launch MIST plugin from Fiji](#launching-mist)
-4. Select **Load Params** and open '\<extractionPath\>\Small_Fluorescent_Test_Dataset\stitching-params.txt'
+4. Select **Load Params** and open '< extractionPath >\Small_Fluorescent_Test_Dataset\stitching-params.txt'
 5. To manually enter parameters (avoiding **Load Params**) enter the following values into the Input Tab
   1. **Filename Pattern Type**: 'Row-Column'
   2. **Filename Pattern**: 'img_r{rrr}_c{ccc}.tif'
   3. **Starting Point**: 'Upper Left'
   4. **Grid Width**: '5'
   5. **Grid Height**: '5'
-6. Modify **Image Directory** to '\<extractionPath\>\Small_Fluorescent_Test_Dataset\image-tiles'
+6. Modify **Image Directory** to '< extractionPath >\Small_Fluorescent_Test_Dataset\image-tiles'
 7. Select Output tab and update **Output Directory**, **Metadata Directory**, and **Display Stitched Image** options
 8. To check the parameters defining the image grid, select **Preview Mosaic With No Overlap**
 9. Click **Begin Stitching** to launch
 10. Compare the newly generated stitched image to reference stitched image shipped with the dataset
-  1. Open '\<extractionPath\>\Small_Fluorescent_Test_Dataset\stitched-image\img-stitched-0.tif' in Fiji.
+  1. Open '< extractionPath >\Small_Fluorescent_Test_Dataset\stitched-image\img-stitched-0.tif' in Fiji.
   2. Check that the new stitched image has the same dimensions as the reference
   3. Perform a pixel-wise comparison between the stitched images
     1. Fiji>>Process>>Image Calculator
@@ -68,15 +68,15 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 
 > \* **Filename Pattern Type** - Used to specify the type of file pattern. Possible options: **Sequential** and **Row-Column**. We support all filename types that ImageJ supports. For a list of supported types, please refer to [ImageJ User Guide](http://rsb.info.nih.gov/ij/docs/guide/146-7.html).
 
-> \* **Filename Pattern** - Used to load images from a directory. Changes based on the **File Pattern Type**
-> * If the **File Pattern Type** = **Sequential**, then the **File Pattern** expects sequential style numbering.
+> \* **Filename Pattern** - Used to load images from a directory. Changes based on the **Filename Pattern Type**
+> * If the **Filename Pattern Type** = **Sequential**, then the **Filename Pattern** expects sequential style numbering.
 
 >         Example 1: Img_pos0001_c01.tif = Img_pos{pppp}_c01.tif
 >         Examples 2: Img_pos001_time001.tif = Img_pos{ppp}_time{ttt}.tif
 >         {ppp} - Special text that represents position numbering between 0 and 999. Increase the number of p's to represent larger numbers.
 >         {ttt} - Special text that represents timeslice number between 0 and 999. Each value of {ttt} will be stitched independently. Increase the number of t's to represent larger numbers. Specifying time slices is optional.
 
-> * If the **File Pattern Type** = **Row-Column**, then the **File Pattern** expects row-column style numbering.
+> * If the **Filename Pattern Type** = **Row-Column**, then the **Filename Pattern** expects row-column style numbering.
 
 >         Example 1: Img_r1_c1.tif = Img_r{r}_c{c}.tif
 >         Example 2: Img_row01_col01_time01.tif = Img_row{rr}_col{cc}_time{tt}.tif
