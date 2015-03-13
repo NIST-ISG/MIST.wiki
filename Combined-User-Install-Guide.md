@@ -1,18 +1,24 @@
 # MIST User Guide
 
 ## Contents
-1. [Launching MIST](#launching-mist)
-2. [Installation Validation Test](#installation-validation-test)
-2. [MIST Graphical User Interface](#mist-graphical-user-interface)
-  1. [Input Parameters](#input-parameters)
-  2. [Output Parameters](#output-parameters)
-  3. [Subgrid Parameters](#subgrid-parameters)
-  4. [Advanced Parameters (optional)](#advanced-parameters-optional)
-    1. [Java Execution](#java-execution)
-    2. [FFTW Execution](#fftw-execution)
-    3. [CUDA Execution](#cuda-execution)
-  5. [Help](#help)
-3. [MIST Status Frame](#mist-status-frame)
+1. [MIST User Guide](#mist-user-guide)
+  1. [Launching MIST](#launching-mist)
+  2. [Installation Validation Test](#installation-validation-test)
+  3. [MIST Graphical User Interface](#mist-graphical-user-interface)
+    1. [Input Parameters](#input-parameters)
+    2. [Output Parameters](#output-parameters)
+    3. [Subgrid Parameters](#subgrid-parameters)
+    4. [Advanced Parameters (optional)](#advanced-parameters-optional)
+      1. [Java Execution](#java-execution)
+      2. [FFTW Execution](#fftw-execution)
+      3. [CUDA Execution](#cuda-execution)
+    5. [Help](#help)
+  4. [MIST Status Frame](#mist-status-frame)
+2. [Installing MIST](#mist-plugin-installation)
+  1. [Update Site Installation](#update-site-installation)
+  2. [Manual Installation](#manual-installation)
+3. [Installing FFTW](#fftw-installation)
+4. [Installing CUDA](#cuda-instalation)
 
 ***
 
@@ -27,22 +33,22 @@
 
 In this section, we will walk through setting up running MIST on one of the 5x5 image tile datasets in order to validate that the plugin is installed correctly.
 
-1. Download test images: [Cy5_ImageTiles.zip ~ 54 MB] (testdata/Small_Fluorescent_Test_Dataset.zip)
+1. Download test images: [Cy5_ImageTiles.zip ~ 54 MB](testdata/Small_Fluorescent_Test_Dataset.zip)
 2. Extract Cy5_ImageTiles.zip into a directory
 3. [Launch MIST plugin from Fiji](#launching-mist)
-4. Select **Load Params** and open '\<extractionPath\>\Small_Fluorescent_Test_Dataset\stitching-params.txt'
+4. Select **Load Params** and open '\[extractionPath\]/Small_Fluorescent_Test_Dataset/stitching-params.txt'
 5. To manually enter parameters (avoiding **Load Params**) enter the following values into the Input Tab
   1. **Filename Pattern Type**: 'Row-Column'
   2. **Filename Pattern**: 'img_r{rrr}_c{ccc}.tif'
   3. **Starting Point**: 'Upper Left'
   4. **Grid Width**: '5'
   5. **Grid Height**: '5'
-6. Modify **Image Directory** to '\<extractionPath\>\Small_Fluorescent_Test_Dataset\image-tiles'
+6. Modify **Image Directory** to '\[extractionPath\]/Small_Fluorescent_Test_Dataset/image-tiles'
 7. Select Output tab and update **Output Directory**, **Metadata Directory**, and **Display Stitched Image** options
 8. To check the parameters defining the image grid, select **Preview Mosaic With No Overlap**
 9. Click **Begin Stitching** to launch
 10. Compare the newly generated stitched image to reference stitched image shipped with the dataset
-  1. Open '\<extractionPath\>\Small_Fluorescent_Test_Dataset\stitched-image\img-stitched-0.tif' in Fiji.
+  1. Open '\[extractionPath\]/Small_Fluorescent_Test_Dataset/stitched-image/img-stitched-0.tif' in Fiji.
   2. Check that the new stitched image has the same dimensions as the reference
   3. Perform a pixel-wise comparison between the stitched images
     1. Fiji>>Process>>Image Calculator
