@@ -344,11 +344,13 @@ Possible Options:</p>
 <ol>
 <li>Download fftw-3.3.4.tar.gz from <a href="http://www.fftw.org/download.html">http://www.fftw.org/download.html</a></li>
 <li>Extract source code to directory (tar xzvf fftw-3.3.4.tar.gz)</li>
-<li><p>From a terminal locate source code and run the following commands:</p>
-<pre class="editor-colors lang-text"><div class="line"><span class="text plain"><span>&nbsp;</span><span class="meta paragraph text"><span>./configure&nbsp;--enable-shared</span></span></span></div><div class="line"><span class="text plain"><span class="meta paragraph text"><span>&nbsp;make</span></span></span></div><div class="line"><span class="text plain"><span class="meta paragraph text"><span>&nbsp;sudo&nbsp;make&nbsp;install</span></span></span></div></pre><p>(If configure fails, additional compilers and/or libraries may be needed)</p>
-</li>
-<li><p>Launch the Fiji MIST plugin</p>
-</li>
+<li>From a terminal locate source code and run the following commands:</li>
+</ol>
+<blockquote>
+<pre class="editor-colors lang-text"><div class="line"><span class="text plain"><span>&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="meta paragraph text"><span>./configure&nbsp;--enable-shared</span></span></span></div><div class="line"><span class="text plain"><span class="meta paragraph text"><span>&nbsp;&nbsp;&nbsp;&nbsp;make</span></span></span></div><div class="line"><span class="text plain"><span class="meta paragraph text"><span>&nbsp;&nbsp;&nbsp;&nbsp;sudo&nbsp;make&nbsp;install</span></span></span></div></pre></blockquote>
+<p> (If configure fails, additional compilers and/or libraries may be needed)</p>
+<ol>
+<li>Launch the Fiji MIST plugin</li>
 <li>Specify the FFTW library file in the <em>Advanced FFTW Options</em> <a href="#fftw-execution">FFTW options user guide</a>  (default FFTW installation location is in /usr/local/lib)<ol>
 <li>Linux library name example: <em>libfftw3.so</em> (or similar)</li>
 <li>MacOSX library name example: <em>libfftw3.dylib</em> (or similar)</li>

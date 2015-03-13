@@ -318,9 +318,10 @@ Note: _64-bit Windows systems should be able to run the FFTW version without add
 2. Extract source code to directory (tar xzvf fftw-3.3.4.tar.gz)
 3. From a terminal locate source code and run the following commands:
 
-        ./configure --enable-shared
-        make
-        sudo make install
+>         ./configure --enable-shared
+>         make
+>         sudo make install
+
 
  (If configure fails, additional compilers and/or libraries may be needed)
 
