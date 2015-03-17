@@ -38,8 +38,8 @@ In this section, we will walk through setting up running MIST on one of the 5x5 
   4. **Grid Width**: '5'
   5. **Grid Height**: '5'
 6. Modify **Image Directory** to '\[extractionPath\]/Small_Fluorescent_Test_Dataset/image-tiles'
-7. Select the Output tab and update **Output Directory**, **Metadata Directory**, and **Display Stitched Image** options to contain valid file paths defining where the output should be saved
-8. Update **Display Stitched Image** and **Save Full Stitched Image** to selected
+7. Select the Output tab and update **Output Directory** and **Metadata Directory** to define where the output files are to be saved
+8. Update **Display Stitched Image** and **Save Full Stitched Image** to selected/enabled
 9. To check the parameters defining the image grid, select **Preview Mosaic With No Overlap** which should generate and display a zero percent overlap tiling of the input images
 10. Click **Begin Stitching** to launch
 11. Compare the newly generated stitched image to reference stitched image shipped with the dataset
