@@ -143,7 +143,7 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 
 > **Preview Mosaic With No Overlap** - Opens the image mosaic into Fiji assuming 0% overlap.
 
-> **Warning**: _Large image grids can cause out of memory errors. If the number of pixels in the image exceeds 2147483647 (2<sup>31</sup>-1), then the mosaic image must be exported using an alternative method. (imagePixelWidth*imagePixelHeight < 2147483647)_
+> **Warning**: _Large image grids can cause out of memory errors. If the number of pixels in the output stitched image exceeds 2147483647 (2<sup>31</sup>-1), then the stitched image must be exported using an alternative method. (imagePixelWidth*imagePixelHeight < 2147483647)_
 
 ***
 
