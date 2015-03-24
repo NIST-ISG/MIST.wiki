@@ -12,7 +12,7 @@ Installing the plugin into [Fiji](http://fiji.sc/Fiji) is simplified using Fiji'
 5. Close and Apply Changes
 6. Plugin is installed in Plugin >> Stitching >> MIST
 
-Or 
+Or
 
 1. Open Fiji
 2. Help >> Update Fiji
@@ -81,7 +81,7 @@ Once the CUDA toolkit is installed a computer restart might be required before s
 
 ### CUDA Toolkit v6.5 installation on Windows/Linux/MacOSX
 
-1. Download CUDA toolkit v6.5 for the appropriate operating system version [CUDA Toolkit 6.5](http://nvidia.com/getcuda)
+1. Download CUDA toolkit v6.5 for the appropriate operating system version [CUDA Toolkit 6.5](https://developer.nvidia.com/cuda-toolkit-65)
 2. Install the CUDA Tookit
   1. For Windows: Launch the executable and complete the installation
   2. For MacOSX: [Toolkit MacOSX installation guide](http://docs.nvidia.com/cuda/cuda-getting-started-guide-for-mac-os-x/index.html#axzz34MbYZuma)
