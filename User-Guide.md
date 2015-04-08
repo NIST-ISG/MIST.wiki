@@ -89,13 +89,6 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 > \* **Image Directory** - The directory where the source images are located. Select browse to open a directory browser.
 
 > \* **Starting Point** - The starting point of the microscope scan. Possible options: **Upper Left**, **Upper Right**, **Lower Left**, and **Lower Right**.
-Example row column image numbering pattern with an Upper Left starting point:
-
-|1,1|1,2|1,3|
-|---|---|---|
-|2,1|2,2|2,3|
-|---|---|---|
-|3,1|3,2|3,3|
 
 > \* **Direction** - The direction the microscope moves. Possible options: **Vertical Combing**, **Vertical Continuous**, **Horizontal Combing**, and **Horizontal Continuous**.
 
