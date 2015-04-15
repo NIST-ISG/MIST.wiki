@@ -39,6 +39,10 @@ Examples:
 * Img\_pos001.tif = Img\_pos{ppp}.tif
 * Img0001.png = Img{pppp}.png
 * ImageName01.tif = ImageName{pp}.tif
+* Dataset One has a sequence of 789 files
+  * common name "Dataset01\_" 
+  * with an 8 digit numbering \(ex. Dataset01_0000001.tif\)
+  * Then a valid filename pattern is: "Dataset01\_00000{ppp}.tif"
 
 ####Row Column
 Row-column **Filename Pattern Type**s have two sets of curly brackets "{r}" "{c}". One block denotes the image's row index within the image grid and uses the special character "r". The other block denotes the image's column index within the image grid and uses the special character "c". For a valid row-column **Filename Pattern** there must be one "{r}" block with at least one "r" between the curly brackets and one "{c}" block with at least one "c" between the curly brackets. 
@@ -47,7 +51,6 @@ Examples:
 * Img\_row01\_col01.tif = Img\_row{rr}\_col{cc}.tif
 * Img\_r0001\_c0001.png = Img\_r{rrrr}\_c{cccc}.png
 * ImageName\_001\_001.tif = ImageName\_{rrr}\_{ccc}.tif
-
 
 The usage of "{p}" or "{r}" and "{c}" must match the **Filename Pattern Type** selected. If the **Filename Pattern** contains "{p}" the sequential **Filename Pattern Type** must be selected. If the **Filename Pattern** contains "{r}" and "{c}" then row-column **Filename Pattern Type** must be selected. 
 
@@ -68,12 +71,14 @@ There are four different execution modes MIST can run:
 * [FFTW](#fftw-mode)
 * [CUDA](#cuda-mode)
 
-The mode selection exists in the Advance options tab in the GUI. The Auto version first attempts to use FFTW if it can find the required native libraries and defaults back to Java if not. The FFTW and CUDA modes are more memory intensive than the Java mode.
+The mode selection exists in the Advance options tab in the GUI. Auto mode uses the FFTW mode if it can find the required native libraries and the Java mode if not. 
 
-If you are having memory problems first attempt to stitch using the slower, but less memory intensive Java mode.
+The FFTW and CUDA modes are more memory intensive than the Java mode.
+
+**If you are having memory problems first attempt to stitch using the slower, but less memory intensive Java mode.**
 
 ####General Memory Management
-MIST will attempt to avoid an Out of Memory error by detecting the available memory and adjusting the execution accordingly. MIST will first attempt to store all the image tiles in the image grid in memory to prevent spending time re-reading. If there is not enough memory to do this, it will enable the releasing of image tiles which will result in holding just the memory pool size images in memory and re-reading image tiles as required. If there is still not enough memory, MIST will lower the number of compute threads being used to reduce the size of the required memory pool. If all these strategies fail, MIST will run the stitching using a sequential Java version which requires a two images and two FFT data arrays in memory. With the sequential Java version the developers were able to stitch a 20x30 image tile gird consisting of 12MB image tiles using just 200MB of JVM memory. 
+MIST will attempt to avoid out of memory problems by detecting the available memory and adjusting the execution accordingly. MIST will first attempt to store all the image tiles in the image grid in memory to prevent spending time re-reading. If there is not enough memory to do this, it will enable the releasing of image tiles which will result in holding just the memory pool size images in memory and re-reading image tiles as required. If there is still not enough memory, MIST will lower the number of compute threads being used to reduce the size of the required memory pool. If all these strategies fail, MIST will run the stitching using a sequential Java version which requires a two images and two FFT data arrays in memory. With the sequential Java version the developers were able to stitch a 20x30 image tile gird consisting of 12MB image tiles using just 200MB of JVM memory. 
 
 ####Java Mode
 If the Java mode does not have enough memory the first try increasing the amount of memory Java is allowed to use. 
