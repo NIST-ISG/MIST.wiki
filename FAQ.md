@@ -3,9 +3,6 @@
 ##Contents
 1. [My image filename pattern does not work](#my-image-filename-pattern-does-not-work)
 2. [MIST encountered an Out of Memory problem](#mist-encountered-an-out-of-memory-problem)
-  1. [Java Version](#java-version)
-  2. [FFTW Version](#fftw-version)
-  3. [CUDA Version](#cuda-version)
 3. [What image types can MIST handle](#what-image-types-can-mist-handle)
 4. [My stitching results look incorrect](#my-stitching-results-look-incorrect)
   1. [MIST Stage Actuator Movement Model](#mist-stage-actuator-movement-model)
@@ -29,35 +26,73 @@
 
 ***
 ##My image filename pattern does not work
-The **Filename Pattern** is used to match specific image files within the **Image Directory**. The input images for a stitching experiment are named such that each image filename has two components, the portion of the image name that is the same as all of the other images in the stitching experiment, and the portion(s) of the image name that change between each image. The portion(s) of the image filenames that change between image files should consist only of numbers [0-9]. In other words, the images for the stitching experiment must be named identically, except for the numbering. For example the image filenames "Img\_pos0001.tif" and "Img\_pos0002.tif" have two components, the portion of the filename that is the same between the two images, "Img\_pos" and ".tif". The portion that is different, the numbering, "0001" and "0002". Therefore the **Filename Pattern** needs to reflect this information and contain both the common portion and the variable portion. To accomplish this we adopt the ImageJ/Fiji notation of using curly braces "{" and "}" to denote a block of values that are replaced with numbers. The block "{ppp}", where the character "p" is a placeholder for a number digit, represents numbers from 000 to 999. Each letter between two curly braces is replaced with a digit between 0 and 9. For example, "{ppp}" matches any string with three number digits in a row, "000" to "999". Conversely, the filename pattern "Img\_pos{ppp}.tif" represents "Img\_pos000.tif" through "Img\_pos999.tif".
+The **Filename Pattern** is used to match specific image files within the **Image Directory**. 
 
-There are two types of **Filename Patterns**, sequential and row-column. The sequential filename patterns contain a single block of digits denoted by curly brackets. The row-column **Filename Pattern Type** has two blocks of digits denoted by curly brackets. When interpreting the **Filename Pattern** the characters between the curly brackets are replaced with digits and then the curly brackets are deleted. For example, "Img\_pos{pp}.tif" would match both "Img\_pos00.tif" and "Img\_pos99.tif". Note how the pattern is two characters longer than the image filename it represents because the curly brackets were deleted.
+There are two types of **Filename Pattern**, [Sequential](#sequential) and [Row-Column](#row-column), both of which can handle [Timeslices](#timeslices).
 
-For sequential filename patterns there is only one set of curly brackets "{}". This one block of numbering digits corresponds to the image's sequential position in the image grid. The special character "p" must be used with sequential filename patterns. Therefore, a valid sequential filename pattern must have a single "{p}" block with at least one "p" between the curly brackets. The image's position in the grid is completely specified by its number and four other parameters, the Grid Width, the Grid Height, the Starting Point, and the Direction. The number of "p" characters between the two curly brackets indicates how many digits exist in the filenames. For example, "Img\_pos{pppp}.tif" uses four digits to indicate the images position. When MIST examines the **Filename Pattern**, the block of digits denoted using "p" will be interpreted as the sequential image index.
+MIST adopts the ImageJ/Fiji notation of using curly brackets "{" and "}" to denote a block of characters that are replaced with numbers. The block "{ppp}", where the character "p" is a placeholder for a number digit, represents numbers from 000 to 999. Each letter between two curly brackets is replaced with a digit between 0 and 9. 
 
-For row-column **Filename Pattern Types** there are two sets of curly brackets "{}" "{}". One "{}" block denotes the image's row index within the image grid and the special character "r" is used. The other "{}" block denotes the image's column index within the image grid and the special character "c" is used. For a valid row-column **Filename Pattern** there must be a "{r}" block with at least one "r" between the curly brackets and a "{c}" block with at least one "c" between the curly brackets. The number of special characters between the curly brackets indicates how many digits exist in the filenames. For example, the filename pattern "Img\_row{rr}\_col{cc}.tif" uses two digits for the row index and two digits for the column index. The number of digits used for rows and columns does not have to be identical; "Img\_row{rrrr}\_col{cc}.tif" is perfectly legal. When MIST examines the **Filename Pattern** the block of digits denoted using the special character "r" will be interpreted as the row index and the block of digits denoted using the special character "c" will be interpreted as the column index.
+####Sequential
+Sequential **Filename Pattern Type**s have only one set of curly brackets "{}" that denotes the image's position in the image grid. The special character "p" must be used between the curly brackets. Therefore, a valid sequential filename pattern must have one set of curly brackets "{p}" with at least one "p" character between the curly brackets. 
 
-The usage of "{p}" or "{r}" and "{c}" must match the **Filename Pattern Type** selected. If the **Filename Pattern** contains "{p}" the sequential **Filename Pattern Type** must be selected. If the **Filename Pattern** contains "{r}" and "{c}" then row-column **Filename Pattern Type** must be selected. Conversely, if the row-column **Filename Pattern Type** is selected both "{r}" and "{c}" must exist in the **Filename Pattern**.
+Examples:
+* Img\_pos001.tif = Img\_pos{ppp}.tif
+* Img0001.png = Img{pppp}.png
+* ImageName01.tif = ImageName{pp}.tif
 
-MIST can also handle stitching a series of independent 2D image grids. The use case for this is a time-lapse series of image grids, or a Z stack of image grids. Each image grid is stitched independently, no information is carried between image grids. The stitching produced by the first time-slice will not affect the second time-slice. The time-slice stitching is controlled by adding an addition set of curly braces to the filename pattern. The "{ttt}" special text represents time slice numbers between 000 and 999. If MIST encounters the special character "t" between curly braces while parsing the **Filename Pattern** it will create a stitching experiment with multiple independent time-slices. Setting the **Timeslices** field in the input tab of the MIST GUI controls which of the available time-slices will be stitched. The special text "{ttt}" must be used regardless of whether the independent 2D image grid are time slices of z stack slices.
+####Row Column
+Row-column **Filename Pattern Type**s have two sets of curly brackets "{r}" "{c}". One block denotes the image's row index within the image grid and uses the special character "r". The other block denotes the image's column index within the image grid and uses the special character "c". For a valid row-column **Filename Pattern** there must be one "{r}" block with at least one "r" between the curly brackets and one "{c}" block with at least one "c" between the curly brackets. 
+
+Examples:
+* Img\_row01\_col01.tif = Img\_row{rr}\_col{cc}.tif
+* Img\_r0001\_c0001.png = Img\_r{rrrr}\_c{cccc}.png
+* ImageName\_001\_001.tif = ImageName\_{rrr}\_{ccc}.tif
+
+
+The usage of "{p}" or "{r}" and "{c}" must match the **Filename Pattern Type** selected. If the **Filename Pattern** contains "{p}" the sequential **Filename Pattern Type** must be selected. If the **Filename Pattern** contains "{r}" and "{c}" then row-column **Filename Pattern Type** must be selected. 
+
+####Timeslices
+MIST can also handle stitching a series of independent 2D image grids. For example a time-lapse series of image grids. The time-slice stitching is controlled by an additional set of curly brackets in the **Filename Pattern** with the "{ttt}" special text. Setting the **Timeslices** field in the input tab of the MIST GUI controls which of the available time-slices will be stitched. The special text "{ttt}" must be used regardless of whether the independent 2D image grid are time slices of z stack slices.
+
+Examples:
+* Img\_pos001\_time01.tif = Img\_pos{ppp}\_time{tt}.tif
+* Img\_r0001\_c0001\_t001.png = Img\_r{rrrr}\_c{cccc}\_t{ttt}.png
+* ImageName\_001\_001\_01.tif = ImageName\_{rrr}\_{ccc}\_{tt}.tif
 
 
 ***
 ##MIST encountered an Out of Memory problem
-Before delving into a discussion on how MIST performs memory management it is useful to know that there are basically four flavors (versions) of MIST. The selection of which version being run is done using the advanced options tab in the GUI. There is a Java version, an FFTW version, a CUDA version, and an Auto version. The Auto version first attempts to use the FFTW version if it can find the required native libraries, and defaults back to the Java version if not. The FFTW and CUDA versions are more memory intensive than the Java version. Therefore if you are having memory problems the first thing to try is switching to the slower, but more memory friendly Java MIST version. The FFTW and CUDA versions use 64bit computation whereas the Java version uses 32bit. Using 64bit computation trades higher memory requirements for numerical precision. The precision difference between the 64bit version (FFTW and CUDA) and the 32bit version (Java) might not affect the stitching results. The developers are looking into creating a 32bit version of the stitching for FFTW and CUDA to increase performance and lower memory requirements, but that is still in development.
+There are four different execution modes MIST can run:
+* [Auto](#java-mode)
+* [Java](#java-mode)
+* [FFTW](#fftw-mode)
+* [CUDA](#cuda-mode)
 
-MIST will attempt to avoid an Out of Memory error by detecting the memory available and choosing an execution method that should work. MIST will first attempt to store all the image tiles in the image grid in memory to prevent re-reading. If there is not enough memory to do this, it will enable the releasing of image tiles which will result in holding just the memory pool size images in memory and re-reading the image tiles as required. If there is not enough memory for that, MIST will lower the number of compute threads being used to reduce the size of the required memory pool. If all these strategies fail, MIST will run the stitching using a sequential Java version which requires a two images and two FFT data arrays in memory. With the sequential Java version the developers were able to stitch a 20x30 image tile gird consisting of 12MB image tiles using just 200MB of JVM memory. 
+The mode selection exists in the Advance options tab in the GUI. The Auto version first attempts to use FFTW if it can find the required native libraries and defaults back to Java if not. The FFTW and CUDA modes are more memory intensive than the Java mode.
 
-####Java Version
-If the Java version continues to cause of memory problems the next thing to try is increasing the amount of memory Java is allowed to use. MIST is written in Java and as such runs in the Java Virtual Machine (JVM). When the JVM is started it is allocated a maximum amount of memory that it is allowed to use. If MIST is being run through ImageJ/Fiji there is a menu option controlling how much memory the JVM gets when ImageJ/Fiji is started. This option can be accessed within Fiji by selecting the menu option "Edit" >> "Options" >> "Memory & Threads ..." which will open a dialog box containing an option "Maximum memory:" in MB. Try increasing this value and selecting "Ok". A reasonable value for this is about 75% of the available system memory. Restart Fiji to apply the new memory limit and re-launch MIST to see if the memory problem persists. The Fiji FAQ has a [question](http://fiji.sc/Frequently_Asked_Questions#How_do_I_avoid_running_out_of_memory_.28OutOfMemoryError.29.3F) related to managing memory in Fiji. For more advanced Fiji memory management information see the [Java Options](http://fiji.sc/Java_Options) page maintained by the Fiji developers.
+If you are having memory problems first attempt to stitch using the slower, but less memory intensive Java mode.
 
-The FFTW and CUDA versions of MIST trade higher memory requirements for execution speed. Therefore if memory requirements are causing the stitching to fail the easiest solution is to fall back and use the Java version. However, if you want to use the FFTW or CUDA versions we will explore the memory requirements of each below.
+####General Memory Management
+MIST will attempt to avoid an Out of Memory error by detecting the available memory and adjusting the execution accordingly. MIST will first attempt to store all the image tiles in the image grid in memory to prevent spending time re-reading. If there is not enough memory to do this, it will enable the releasing of image tiles which will result in holding just the memory pool size images in memory and re-reading image tiles as required. If there is still not enough memory, MIST will lower the number of compute threads being used to reduce the size of the required memory pool. If all these strategies fail, MIST will run the stitching using a sequential Java version which requires a two images and two FFT data arrays in memory. With the sequential Java version the developers were able to stitch a 20x30 image tile gird consisting of 12MB image tiles using just 200MB of JVM memory. 
 
-####FFTW Version
-The FFTW version has a memory pool that holds two types of image data, the 16bit image pixel data, and the double complex FFT data. The size of the memory pool is determined by the size of the image grid being stitched. Memory pool size = min(gridHeight, gridWidth) + 2 + numWorkThreads. MIST iterates over the image grid in a pattern that allows the reuse of the FFT data to prevent requiring the re-computation of any FFT. There is a potential additional numWorkThreads copies of the image pixel data if the input images are not 16bit and a conversion is required from the original format to 16bit.
+####Java Mode
+If the Java mode does not have enough memory the first try increasing the amount of memory Java is allowed to use. 
 
-####CUDA version
-The CUDA version has two types of memory, pinned memory that exists on both the GPU and the CPU, and GPU resident memory. In addition to the pinned memory, the CUDA version needs enough CPU side memory to hold the pixel data for each image tile in the memory pool. For pinned memory, there are two double precision arrays the size of the images, and two integer arrays the size of the images. This memory is per GPU, not per memory pool element. The GPU resident memory required consists of four double precision arrays the same size of the images and one double complex array the size of the image per memory pool element. The size of the memory pool is defined by the size of the image grid, min(gridHeight, gridWidth) + 2. On the CPU side, one image tile (at 16bit precision) needs to be stored per memory pool element.
+If MIST is being run through ImageJ/Fiji there is a menu option controlling the amount memory it is allowed to use. Select the menu option "Edit" >> "Options" >> "Memory & Threads ..." which opens a dialog box containing an option "Maximum memory:" in MB. Increase this value and select "Ok". A reasonable value is about 75% of the available system memory. Restart Fiji to apply the new memory limit and re-launch MIST to see if the memory problem persists. 
+
+The Fiji FAQ has a [question](http://fiji.sc/Frequently_Asked_Questions#How_do_I_avoid_running_out_of_memory_.28OutOfMemoryError.29.3F) related to managing memory in Fiji. 
+
+For more advanced Fiji memory management information see the [Java Options](http://fiji.sc/Java_Options) page maintained by the Fiji developers.
+
+####FFTW Mode
+The FFTW mode has a memory pool that holds two types of image data, the 16bit image pixel data, and the double complex FFT data. The size of the memory pool is determined by the size of the image grid being stitched. Memory pool size = min(gridHeight, gridWidth) + 2 + numWorkThreads. MIST iterates over the image grid in a pattern that allows the reuse of the FFT data to prevent requiring the re-computation of any FFT. There is a potential additional numWorkThreads copies of the image pixel data if the input images are not 16bit and a conversion is required from the original format to 16bit.
+
+Unlike the Java mode, FFTW allocates native system memory in addition to memory within the JVM. When determining the available memory, MIST relies on the available JVM memory as an estimation of the available system memory.
+
+####CUDA Mode
+The CUDA mode has two types of memory, pinned memory that exists on both the GPU and the CPU, and GPU resident memory. In addition to the pinned memory, the CUDA version needs enough CPU side memory to hold the pixel data for each image tile in the memory pool. For pinned memory, there are two double precision arrays the size of the images, and two integer arrays the size of the images. This memory is per GPU, not per memory pool element. The GPU resident memory required consists of four double precision arrays the same size of the images and one double complex array the size of the image per memory pool element. The size of the memory pool is defined by the size of the image grid, min(gridHeight, gridWidth) + 2. On the CPU side, one image tile (at 16bit precision) needs to be stored per memory pool element.
+
+Unlike the Java mode, CUDA allocates native memory on the GPU in addition to memory within the JVM. 
 
 
 ***
@@ -72,9 +107,8 @@ In diagnosing any incorrect looking stitching result the first step is to ensure
 If the input parameters defining the image grid look correct, ensure that the image grid you are trying to stitch conforms to the assumptions MIST requires in order to perform stitching.
 
 ####MIST Image Grid Assumptions
-The sample being imaged is mounted on a motorized stage and moves with respect to the optical column in the XY-plane. The microscope is then programmed to scan the XY-plane and repeatedly acquire image tiles, partial pictures of the plate, to form an image grid. The image tiles are arranged in a rectangular grid and overlap with each other to provide full coverage of the plate. We further restrict the problem by specifying that the overlaps between images must be approximately constant in the horizontal direction and approximately constant in the vertical direction. Figure 1 shows a demonstration image grid consisting of 25 image tiles with low overlap between images.
+The sample being imaged is mounted on a motorized stage and moves with respect to the optical column in the XY-plane. The microscope is then programmed to scan the XY-plane and repeatedly acquire image tiles, partial pictures of the plate, to form an image grid. The image tiles are arranged in a rectangular grid and overlap with each other to provide full coverage of the plate. We further restrict the problem by specifying that the overlaps between images must be approximately constant in the horizontal direction and approximately constant in the vertical direction. 
 
-![Figure1](images/img_grid_example.png "Figure 1: Example 5x5 Image Grid with individual images outlined in red")
 
 The image tiles are arranged in a rectangular grid and overlap with each other to provide full coverage of the sample being imaged. We further restrict the problem by specifying that the overlaps between images must be approximately constant in the horizontal direction and approximately constant in the vertical direction. For example, the overlap between each image tile and its northern neighbor should be 10% &plusmn; 5%. The percent overlap uncertainty (5% in this example) is a user defined parameter with a default value of 5%. The uncertainty allows for errors in the stage movement.
 
