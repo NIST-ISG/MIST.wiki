@@ -295,6 +295,4 @@ When posting in issue please be as specific as you can and if possible include t
   * relative positions no optimization file
 
 
-If you have questions or issues regarding MIST feel free to email the developers at:
-
-nist-mist@nist.gov
+If you have questions or issues regarding MIST feel free to email the developers at: nist-mist@nist.gov
