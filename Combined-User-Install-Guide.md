@@ -75,7 +75,6 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 ***
 
 #### Input Parameters
-![](images/InputWindow.png)
 
 > **Save Params** Button - Saves all parameters in MIST to a file.
 
@@ -118,7 +117,6 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 ***
 
 #### Output Parameters
-![](images/OutputWindow.png)
 
 > **Use Image Directory as Output Directory** - Sets the output directory to be the same as the input directory.
 
@@ -164,7 +162,6 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 ***
 
 #### Subgrid Parameters
-![](images/SubgridWindow.png)
 
 > **Use full grid** - Updates the subgrid to use the full grid of images.
 
@@ -179,7 +176,6 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 ***
 
 #### Advanced Parameters (optional)
-![](images/AdvancedWindow.png)
 
 > **Number of FFT Peaks** - Specifies the number of peaks to check when computing the phase correlation image alignment method. We have determined that modifying this value can yield more accurate pre-optimization displacements. This value should not exceed 10. (Default: 2)
 
@@ -200,13 +196,11 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 ***
 
 ##### Java Execution
-![](images/JavaWindow.png)
 
 > **CPU worker threads** - Number of parallel workers to spawn (should not exceed number of CPU cores)
 
 ***
 ##### FFTW Execution
-![](images/FftwWindow.png)
 
 > **CPU worker threads** - Number of parallel workers to spawn (should not exceed number of CPU cores)
 
@@ -233,7 +227,6 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 
 ***
 ##### CUDA Execution
-![](images/CudaWindow.png)
 
 > **CPU worker threads** - Number of parallel workers to spawn (should not exceed number of CPU cores)
 
@@ -249,7 +242,6 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 ***
 
 #### Help
-![](images/HelpWindow.png)
 
 > **Log Level** - Sets the log level for the user interface and the stitching execution.
 > Possible Options:
@@ -275,7 +267,6 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 
 ***
 ### MIST Status Frame
-![](images/MISTStatus.png)
 
 > **Progress** - If timeslices are used, shows the current timeslice, total timeslices, and number of groups (if entered as a comma separated list in the input parameters).
 
