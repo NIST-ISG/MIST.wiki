@@ -8,9 +8,9 @@ The software contains a scalable hybrid CPU-GPU implementation that processes im
 
 # Quick Navigation
 
-|[About MIST](https://isg.nist.gov/deepzoomweb/resources/csmet/pages/image_stitching/image_stitching.html)|[Installation Guide](https://github.com/NIST-ISG/MIST/wiki/Install-Guide)|[User Guide](https://github.com/NIST-ISG/MIST/wiki/User-Guide)|Technical Documentation (Coming Soon)|
-|----------------------------|----------------------------|----------------------------|----------------------------|
-
-
-
+####- [About MIST](https://isg.nist.gov/deepzoomweb/resources/csmet/pages/image_stitching/image_stitching.html)
+####- [Installation Guide](https://github.com/NIST-ISG/MIST/wiki/Install-Guide)
+####- [User Guide](https://github.com/NIST-ISG/MIST/wiki/User-Guide)
+####- [Frequently Asked Questions](https://github.com/NIST-ISG/MIST/wiki/FAQ)
+####- Technical Documentation (Coming Soon)
 

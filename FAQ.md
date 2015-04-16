@@ -191,7 +191,7 @@ If the FFTW **Stitching Program** type does not work the most likely reason is M
 
 FFTW uses compiled native libraries to perform fast Fourier Transforms. Without these native libraries the FFTW version cannot run. 
 
-Details are availably by operating system:
+Details are available by operating system:
 * [Windows](#windows)
 * [OSX](#osx)
 * [Linux](#linux)
@@ -295,4 +295,6 @@ When posting in issue please be as specific as you can and if possible include t
   * relative positions no optimization file
 
 
-If you have questions or issues regarding MIST feel free to email the developers at nist-mist@nist.gov.
+If you have questions or issues regarding MIST feel free to email the developers at:
+
+nist-mist@nist.gov
