@@ -25,8 +25,9 @@
   7. [My stitching performance is not good](#my-stitching-performance-is-not-good)
   8. [I have a GPU in my machine but it is not showing up](#i-have-a-gpu-in-my-machine-but-it-is-not-showing-up)
   9. [How to stitch from metadata](#how-to-stitch-from-metadata)
-  10. [Stitching time-slices or multiple channels](#stitching-time-slices-or-multiple-channels)
-  11. [Submitting issue or bug report](#submitting-issue-or-bug-report)
+  10. [Stitching Time-Slices](#stitching-time-slices)
+  11. [Stitching Multiple Channels](#stitching-multiple-channels)
+  12. [Submitting issue or bug report](#submitting-issue-or-bug-report)
 
 
 ***
@@ -409,8 +410,11 @@ Once the CUDA toolkit is installed a computer restart might be required before s
 7. [My stitching performance is not good](#my-stitching-performance-is-not-good)
 8. [I have a GPU in my machine but it is not showing up](#i-have-a-gpu-in-my-machine-but-it-is-not-showing-up)
 9. [How to stitch from metadata](#how-to-stitch-from-metadata)
-10. [Stitching time-slices or multiple channels](#stitching-time-slices-or-multiple-channels)
-11. [Submitting issue or bug report](#submitting-issue-or-bug-report)
+10. [Stitching Time-Slices](#stitching-time-slices)
+11. [Stitching Multiple Channels](#stitching-multiple-channels)
+12. [Submitting issue or bug report](#submitting-issue-or-bug-report)
+
+
 
 
 ***
@@ -425,6 +429,7 @@ MIST adopts the ImageJ/Fiji notation of using curly brackets "{" and "}" to deno
 Sequential **Filename Pattern Type**s have only one set of curly brackets "{}" that denotes the image's position in the image grid. The special character "p" must be used between the curly brackets. Therefore, a valid sequential filename pattern must have one set of curly brackets "{p}" with at least one "p" character between the curly brackets. 
 
 Examples:
+
 * Img\_pos001.tif = Img\_pos{ppp}.tif
 * Img0001.png = Img{pppp}.png
 * ImageName01.tif = ImageName{pp}.tif
@@ -437,6 +442,7 @@ Examples:
 Row-column **Filename Pattern Type**s have two sets of curly brackets "{r}" "{c}". One block denotes the image's row index within the image grid and uses the special character "r". The other block denotes the image's column index within the image grid and uses the special character "c". For a valid row-column **Filename Pattern** there must be one "{r}" block with at least one "r" between the curly brackets and one "{c}" block with at least one "c" between the curly brackets. 
 
 Examples:
+
 * Img\_row01\_col01.tif = Img\_row{rr}\_col{cc}.tif
 * Img\_r0001\_c0001.png = Img\_r{rrrr}\_c{cccc}.png
 * ImageName\_001\_001.tif = ImageName\_{rrr}\_{ccc}.tif
@@ -447,6 +453,7 @@ The usage of "{p}" or "{r}" and "{c}" must match the **Filename Pattern Type** s
 MIST can also handle stitching a series of independent 2D image grids. For example a time-lapse series of image grids. The time-slice stitching is controlled by an additional set of curly brackets in the **Filename Pattern** with the "{ttt}" special text. Setting the **Timeslices** field in the input tab of the MIST GUI controls which of the available time-slices will be stitched. The special text "{ttt}" must be used regardless of whether the independent 2D image grid are time slices of z stack slices.
 
 Examples:
+
 * Img\_pos001\_time01.tif = Img\_pos{ppp}\_time{tt}.tif
 * Img\_r0001\_c0001\_t001.png = Img\_r{rrrr}\_c{cccc}\_t{ttt}.png
 * ImageName\_001\_001\_01.tif = ImageName\_{rrr}\_{ccc}\_{tt}.tif
@@ -456,6 +463,7 @@ Examples:
 ***
 ##MIST encountered an Out of Memory problem
 There are four different execution modes MIST can run:
+
 * [Auto](#java-mode)
 * [Java](#java-mode)
 * [FFTW](#fftw-mode)
@@ -468,7 +476,7 @@ The FFTW and CUDA modes are more memory intensive than the Java mode.
 **If you are having memory problems first attempt to stitch using the slower, but less memory intensive Java mode.**
 
 ####General Memory Management
-MIST will attempt to avoid out of memory problems by detecting the available memory and adjusting the execution accordingly. MIST will first attempt to store all the image tiles in the image grid in memory to prevent spending time re-reading. If there is not enough memory to do this, it will enable the releasing of image tiles which will result in holding just the memory pool size images in memory and re-reading image tiles as required. If there is still not enough memory, MIST will lower the number of compute threads being used to reduce the size of the required memory pool. If all these strategies fail, MIST will run the stitching using a sequential Java version which requires a two images and two FFT data arrays in memory. With the sequential Java version the developers were able to stitch a 20x30 image tile gird consisting of 12MB image tiles using just 200MB of JVM memory. 
+MIST will attempt to avoid out of memory problems by detecting the available memory and adjusting the execution accordingly. MIST will first attempt to store all the image tiles in the image grid in memory to prevent spending time re-reading. If there is not enough memory to do this, it will enable the releasing of image tiles which will result in holding just the memory pool size images in memory and re-reading image tiles as required. If there is still not enough memory, MIST will lower the number of compute threads being used to reduce the size of the required memory pool. If all these strategies fail, MIST will run the stitching using a sequential Java version which requires enough memory to hold two images and two FFT data arrays. 
 
 ####Java Mode
 If the Java mode does not have enough memory the first try increasing the amount of memory Java is allowed to use. 
@@ -498,68 +506,44 @@ Any image type that Fiji/ImageJ can read. MIST uses the ImageJ image reader cont
 ***
 ##My stitching results look incorrect
 The following are possible reasons for incorrect looking stitching:
+
 * [Incorrect Input Parameters](#incorrect-input-parameters)
-* [Image Overlap Assumptions](#image-overlap-assumptions)
-* [Stage Actuator Movement Model](#stage-actuator-movement-model)
-* [Advanced Parameters Required](#advanced-parameters-required)
-* [Input Image Issues](#input-image-issues)
-
-An explanation of the Advanced parameters is included for more detailed control
-
+* [Unexpected Image Overlap Variability](#unexpected-image-overlap-variability)
+* [Bad Stage Repeatability Estimate](#bad-stage-repeatability-estimate)
+* [Noisy Input Images](#noisy-input-images)
 
 
 ####Incorrect Input Parameters
 The best way to verify the input parameters is by previewing the image grid using zero percent overlap between images. This allows you to visually check that neighboring regions look like they should overlap, and that the arrangement of images is reasonable. 
 
-To generate a zero percent overlap mosaic go to the Output tab in the GUI and select **Preview Mosaic With No Overlap**. This will construct a no overlap mosaic. Visually ensure that the image grid look properly organized. Check for corresponding image features between regions that should overlap. Common errors include an incorrect **Starting Point**, **Direction**, **Grid Width**, or **Grid Height**.
+To preview a zero percent overlap mosaic go to the Output tab in the GUI and select **Preview Mosaic With No Overlap**. Visually ensure that the image grid looks properly organized. Check for corresponding image features between regions that should overlap. Common errors include an incorrect **Starting Point**, **Direction**, **Grid Width**, or **Grid Height**.
 
 If the zero percent overlap is taking too long to generate you can define a sub-grid using the Subgrid tab and the preview will only be generated for the subgrid.
 
-####Image Overlap Assumptions
-There are several assumptions that must hold for MIST to be able to stitch a dataset. 
+####Unexpected Image Overlap Variability
+The image tiles must be arranged in a rectangular grid and overlap with each other. The advanced parameter percent **Overlap Uncertainty** \(default: 5%\) reflects the uncertainty in the overlap between image tiles. 
 
-The image tiles must be arranged in a rectangular grid and overlap with each other. The overlaps between images must be approximately constant in the horizontal direction and approximately constant in the vertical direction. For example, the overlap between each image tile and its northern neighbor should be 10% &plusmn; 5%. The percent **Overlap Uncertainty** \(5% in this example\) is an advanced parameter with a default value of 5%. The uncertainty allows for errors in the stage movement.
+Set the **Overlap Uncertainty** to reflect the variability in the overlaps between images in your dataset.
 
-####Stage Actuator Movement Model
-A motorized mechanical XY-Stage is used to move a sample with respect to the microscope's optical imaging system. This movement is done by two independent stepper motor linear actuators, one for each direction.
+####Bad Stage Repeatability Estimate
+MIST estimates the **Stage Repeatability** of the mechanical XY-Stage used to acquire the image grid. 
 
-It is important to understand the mechanical limitations of a stepper motor linear actuator with regards to its repeatability.
+The estimated repeatability is printed in the Log windows as well as in the statistics file saved in the **Metadata Directory**.
 
-_Repeatability_: Repeatability is the ability of a device to reach a specific location multiple times. It does not take into account the trueness of the position but rather the ability to go back to that position. Many times the actuator will follow a slightly bowed or twisted path due to imperfect construction. The repeatability is the measure of uncertainty relative to a given actuator movement. The repeatability cannot be calibrated, but it can be measured for any microscope stage. Each time the stage controller requests a position value, the actual resulting position is within repeatability of the requested value.
+If MIST estimates an unreasonably large **Stage Repeatability** it is advisable to limit it to a value you know is reasonable for your stage. Conversely, if MIST estimates an unreasonably small **Stage Repeatability** it is advisable to increase it, allowing MIST to search a larger space trying to find the optimal translations.
 
-In a grid tiling, the positions \(x,y\), that the stage will go to, have an uncertainty equal to the stage repeatability \(x &plusmn; r,y &plusmn; r\). However, translations \(dx,dy\) computed in the vertical or horizontal directions between consecutive tiles are differences between respective positions. Thus, the uncertainty on the computed translation values is 2*repeatability \(dx &plusmn; 2r,dy &plusmn; 2r\).
+**Stage Repeatability** is measured in pixels.
 
-When computing vertical translations between two consecutive tiles, the dx and dy components will correspond to the projection of the stage displacement on the camera coordinate systems \(which might have a fixed rotational angle\) with an uncertainty equal to 2*repeatability. 
+####Noisy Input Images
+If the images being stitched contain a high level of noise MIST can have trouble stitching.
 
-We use this information to estimate the stage repeatability from the computed translations.
+Two potential solutions are covered here:
 
-####Advanced Parameters Required
-If the input parameters are correct and the image grid conforms to the expectations, then there are several advanced parameters that can be adjusted.
+1. Set the advanced parameter **Number of FFT Peaks** \(default: 2\) which determines how many potential translations are tested looking for an optimal one. In noisy datasets increasing this value can improve the stitching at the cost of compute time.
 
-Under the Advanced tab of the MIST GUI there are two types of parameters, those tied to **Stitching Program** type \(Auto, Java, FFTW, CUDA\), and those that are not. The parameters tied to the **Stitching Program** type change based on which program type is selected and are used exclusively to control runtime details of how those techniques execute; no algorithm controls are found under the **Stitching Program** type options.
+2. Pre-filter the images to remove the noise before stitching. Since there are many varieties of de-noising filters, the selection and application of a reasonable one is up to the user.
 
-The advanced parameters that control how the MIST algorithm operates are: \(**Number of FFT Peaks**, **Stage Repeatability**, **Horizontal Overlap**, **Vertical Overlap**, **Overlap Uncertainty**\). 
-
-Of these three **Horizontal Overlap** and **Vertical Overlap** are concerned with the organization of the image grid. **Overlap Uncertainty** is concerned with how constant the overlaps between images are. 
-
-To attempt to correct a stitching results, first ensure that the computed values \(generated by MIST\) for the vertical and horizontal overlap are correct. These values are output to both the Log and the statistics text file \(in the specified **Metadata Directory**\). If either value does not match expectations you can override the computed values by specifying the correct one using the **Horizontal Overlap** and **Vertical Overlap** advanced parameters.
-
-**Overlap Uncertainty** defines the amount of error allowed in the overlap between image tiles. This value is set to 5% by default. Generally this value should be altered last of any of the advanced parameters as it can only improve the stitching results when the overlaps between image tiles vary greatly. As you increase the **Overlap Uncertainty** the translation range filtering considers more translations valid, which improves the results if the image overlaps are variable, but will harm the results otherwise.
-
-**Number of FFT Peaks** determines how many potential translations are tested looking for an optimal one. Increasing this value can improve the stitching at the cost of compute time.
-
-**Stage Repeatability** allows you to override the computed repeatability. See the section on the [Stage Actuator Movement Model](#stage-actuator-movement-model) for an explanation of the repeatability. **Stage Repeatability** is measured in pixels. This value should be tied to the mechanical repeatability of the XY-stage used to acquire the image grid. MIST will compute a repeatability estimate from the translations as part of stitching. If MIST estimates an unreasonably large repeatability it is advisable to limit it. Conversely, if MIST estimates an unreasonably small stage repeatability it is advisable to increase it, allowing MIST to search a slightly larger space trying to find the optimal translations. The mechanical stages the developers tested with have repeatability values of 1-5 pixels. 
-
-####Input Image Issues
-If trying several different combinations of advanced parameters has not been able to fix the stitching there might be something about the input images themselves that MIST struggles with.
-
-The error metric used to compare images is not robust against noise, so noisy image can cause stitching problems. 
-
-When testing the algorithm the developers encountered a test case where the image background was just Gaussian noise. To stitch this example the developers had to run the images through a preprocessing median filter, stitch the filtered images to generate the global positions file, and then use MIST's **Assemble From Metadata** option to use the global positions computed on the filtered images to assemble the original unfiltered images into a stitched image.
-
-See the section on [how to stitch from metadata](#how-to-stitch-from-metadata) for details on how to stitch from metadata.
-
-The other major input image issue encountered during testing was a lack of features in the overlap region. For example, if there is nothing but smooth background in the overlap region MIST is going to have trouble aligning those images. 
+If pre-filtering is used it is possible to generate a stitched image from the original images using the global positions computed from the filtered images. This is done by first stitching the filtered images \(to generate the global positions metadata file\) and then assembling together the stitched image from the original images and the global positions from the filtered images. See the question on [how to stitch from metadata](#how-to-stitch-from-metadata) for details on how to perform stitching from metadata.
 
 The developers are interested in problematic data sets. Issues with stitching can be submitted to nist-mist@nist.gov or [MIST Github Issues Page](https://github.com/NIST-ISG/MIST/issues).
 
@@ -589,9 +573,11 @@ If the FFTW **Stitching Program** type does not work the most likely reason is M
 FFTW uses compiled native libraries to perform fast Fourier Transforms. Without these native libraries the FFTW version cannot run. 
 
 Details are available by operating system:
+
 * [Windows](#windows)
 * [OSX](#osx)
 * [Linux](#linux)
+
 
 ####Windows
 For Windows the correct FFTW library file should have been included with the plugin installation. To confirm this navigate to the folder where Fiji is installed. Then confirm the file "libfftw3.dll" exists in the path "lib" >> "fftw" in the directory Fiji is installed. The file might not be named exactly "libfftw3.dll", however it will always end in ".dll". If that file exists then confirm that MIST is pointing at that location in the advanced parameters tab. Open MIST, select the Advanced tab, select the FFTW **Stitching Program** type. Verify that **FFTW Library File** contains the path to the "libfftw3.dll" file you confirmed exists. Ensure the path does not just point to the correct folder, make sure that it points right at the library file. For example, "C:\\Fiji.app\\lib\\fftw\\libfftw3.dll".
@@ -609,7 +595,8 @@ Once FFTW in installed ensure that the "FFTW Library File" parameter under the M
 
 ***
 ##My stitching performance is not good
-There are many factors that can impact the performance of the MIST stitching. 
+There are many factors that can impact the performance of the MIST stitching:
+
 * [Image Locality](#image-locality)
 * [Memory Capacity](#memory-capacity)
 * [CPU Saturation](#cpu-saturation)
@@ -620,12 +607,14 @@ The largest factor in the stitching performance is where the images are located.
 
 MIST is designed with the expectation that the image to be stitched are stored on a local internal hard drive on the computer performing the stitching.
 
-Other image source options are included here ranked from slowest to fastest.
-* Network hard drive connected using LAN (Ethernet)
-* Any external drive connected using USB
-  * USB 3.0 (the blue connector) is faster than USB 2.0
-* Local hard drive
-* Local SSD
+**When possible copy the images to be stitched to a local hard drive before performing stitching.**
+
+Other image location options are included here ranked from slowest to fastest:
+
+1. Network hard drive connected using LAN (Ethernet)
+2. Any external drive connected using USB
+3. Local hard drive
+4. Local SSD
 
 If the images are not local, read time will dominate the stitching time.
 
@@ -657,19 +646,20 @@ To stitch from metadata there must be a previous execution of MIST that generate
 
 
 ***
-##Stitching time-slices or multiple channels
-MIST is designed to stitch 2D image grid datasets. It does not address volumetric or 3D stitching which requires a system to identify and correlate features across a third dimension. However, MIST has the facility for handling a sequence of independent image grid. This ability to iterate over a series of independent image grids enables both time-lapse stitching, as well as z-stack stitching. Since each stitched image grid is independent, MIST does not care whether it is iterating over time-slices, or z-stacks.
+##Stitching Time-Slices
+MIST is designed to stitch 2D image grid datasets. It does not address volumetric or 3D stitching which requires a system to identify and correlate features across a third dimension. 
 
-####Time-slices
-To control time-lapse \(z-stack\) stitching an new special format character needs to be added to the **Filename Pattern** to tell MIST where in the image filenames the time-slice number is. This new special character follows all of the rules laid out in the question: [My image filename pattern does not work](#my-image-filename-pattern-does-not-work). The special text for the time-slice is "{ttt}". If MIST finds one or more "t" characters between curly braces when parsing the **Filename Pattern** it will know to look for time-slices. 
+However, MIST has the facility for handling a sequence of independent image grids. This ability to iterate over a series of independent image grids enables both time-lapse stitching, as well as z-stack stitching. Since each stitched image grid is independent, MIST does not care whether it is iterating over time-slices, or z-stacks.
+
+See [My image filename pattern does not work](#my-image-filename-pattern-does-not-work) for details on how to setup the **Filename Pattern**.
 
 To control which time-slices are stitched there is a field in the Input tab called **Timeslices** which takes a comma separated list and/or number range to specify the time-slice numbers you want MIST to stitch. For example, the **Timeslices** input could be "1-25,35,45" which would stitch timeslices 1 through 25, 35, and 45. 
 
-See [My image filename pattern does not work](#my-image-filename-pattern-does-not-work) for example **Filename Pattern**s.
+Any series of independent image grids can be input into MIST as time-slices in order to stitch them.
 
-Anytime the concept time-slices was used here it can be replaced with z-slices, or any other independent set of image girds.
 
-####Multiple channels
+***
+##Stitching Multiple Channels
 MIST does not currently support the direct stitching of multiple image channels. 
 
 However, by taking advantage of the assemble from metadata functionality one can perform the same task. If you have a dataset with two channels that you want to stitch, first select which channel to use for stitching. Setup and run MIST for this channel. To assemble the second channel using the same translations the first channel generated, re-launch MIST. In the input tab update the **Filename Pattern** to reflect the second channel. Select **Assemble From Metadata**. In the output tab keep the same **Output Directory** and **Metadata Directory**. Change the output filename prefix to something different than what was used for the first channel. Select **Begin Stitching** and MIST will use the global positions file it finds in the **Metadata Directory** to assemble the new channel into a stitched image. So long as the **filename Prefix** is different per channel there should be no name conflicts.
@@ -684,14 +674,13 @@ The code for MIST is being stored and managed on Github which has the functional
 When posting in issue please be as specific as you can and if possible include the following data generated by MIST from the stitching experiment that encountered the error.
 
 1. The contents of the Log window in Fiji.
-  * done by clicking the menu option "File" >> "Save As" on the Log window
+  - done by clicking the menu option "File" >> "Save As" on the Log window
 2. The relevant metadata files
-  * statistics file \(important\)
-  * global positions file
-  * relative positions file
-  * relative positions no optimization file
+  - statistics file \(important\)
+  - global positions file
+  - relative positions file
+  - relative positions no optimization file
 
 
-If you have questions or issues regarding MIST feel free to email the developers at:
+If you have questions or issues regarding MIST feel free to email the developers at: nist-mist@nist.gov
 
-nist-mist@nist.gov
