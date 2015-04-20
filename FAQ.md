@@ -135,9 +135,9 @@ If MIST estimates an unreasonably large **Stage Repeatability** it is advisable 
 **Stage Repeatability** is measured in pixels.
 
 ####Noisy Input Images
-If the images being stitched contain a high level of noise MIST can have trouble stitching.
+If the images being stitched contain a high level of noise, MIST can have trouble stitching.
 
-Two potential solutions are covered here:
+Two potential solutions:
 
 1. Set the advanced parameter **Number of FFT Peaks** \(default: 2\) which determines how many potential translations are tested looking for an optimal one. In noisy datasets increasing this value can improve the stitching at the cost of compute time.
 
@@ -156,7 +156,7 @@ MIST is written in Java which has a maximum size for any array. The ImageJ image
 
 In other words, the image height in pixels multiplied by the image width in pixels must be less than 2147483647.
 
-If the resulting stitched image cannot be saved using MIST there are two ways to get around this. The first is to stitch a sub-gid using the sub-grid options tab. This will stitch a smaller region and if that region is smaller than the maximum size the iamge can be saved. The other option is to stitch the full grid without saving or displaying the resulting stitched image. This will allow MIST to stitch the images and generate the global positions metadata file. This file contains the global positions of every image in the grid. It can then be parsed and assembled using another software package.
+If the resulting stitched image cannot be saved using MIST there are two ways to get around this. The first is to stitch a sub-gid using the sub-grid options tab. This will stitch a smaller region and if that region is smaller than the maximum size then that image can be saved. The other option is to stitch the full grid without saving or displaying the resulting stitched image. This will allow MIST to stitch the images and generate the global positions metadata file. This file contains the global positions of every image in the grid. It can then be parsed and assembled using another software package.
 
 
 ***
