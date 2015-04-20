@@ -73,7 +73,7 @@ The mode selection exists in the Advance options tab in the GUI. Auto mode uses 
 
 The FFTW and CUDA modes are more memory intensive than the Java mode.
 
-**If you are having memory problems first attempt to stitch using the slower, but less memory intensive Java mode.**
+**If you are having memory problems first attempt to stitch using the less memory intensive Java mode.**
 
 ####General Memory Management
 MIST will attempt to avoid out of memory problems by detecting the available memory and adjusting the execution accordingly. MIST will first attempt to store all the image tiles in the image grid in memory to prevent spending time re-reading. If there is not enough memory to do this, it will enable the releasing of image tiles which will result in holding just the memory pool size images in memory and re-reading image tiles as required. If there is still not enough memory, MIST will lower the number of compute threads being used to reduce the size of the required memory pool. If all these strategies fail, MIST will run the stitching using a sequential Java version which requires enough memory to hold two images and two FFT data arrays. 
