@@ -6,13 +6,14 @@
 3. [What image types can MIST handle](#what-image-types-can-mist-handle)
 4. [My stitching results look incorrect](#my-stitching-results-look-incorrect)
 5. [What if the output stitched image is too big to be saved](#what-if-the-output-stitched-image-is-too-big-to-be-saved)
-6. [The FFTW version does not work](#the-fftw-version-does-not-work)
-7. [My stitching performance is not good](#my-stitching-performance-is-not-good)
-8. [I have a GPU in my machine but it is not showing up](#i-have-a-gpu-in-my-machine-but-it-is-not-showing-up)
-9. [How to stitch from metadata](#how-to-stitch-from-metadata)
-10. [Stitching Time-Slices](#stitching-time-slices)
-11. [Stitching Multiple Channels](#stitching-multiple-channels)
-12. [Submitting issue or bug report](#submitting-issue-or-bug-report)
+6. [I installed the CUDA toolkit, but I am getting a CUDA Exception](#i-installed-the-cuda-toolkit-but-i-am-getting-a-cuda-exception)
+7. [The FFTW version does not work](#the-fftw-version-does-not-work)
+8. [My stitching performance is not good](#my-stitching-performance-is-not-good)
+9. [I have a GPU in my machine but it is not showing up](#i-have-a-gpu-in-my-machine-but-it-is-not-showing-up)
+10. [How to stitch from metadata](#how-to-stitch-from-metadata)
+11. [Stitching Time-Slices](#stitching-time-slices)
+12. [Stitching Multiple Channels](#stitching-multiple-channels)
+13. [Submitting issue or bug report](#submitting-issue-or-bug-report)
 
 
 
