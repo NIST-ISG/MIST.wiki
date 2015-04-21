@@ -13,6 +13,7 @@
 10. [How to stitch from metadata](#how-to-stitch-from-metadata)
 11. [Stitching Time-Slices](#stitching-time-slices)
 12. [Stitching Multiple Channels](#stitching-multiple-channels)
+13. [Stitching using a Macro Script](#stitching-using-a-macro-script)
 13. [Submitting issue or bug report](#submitting-issue-or-bug-report)
 
 
@@ -80,6 +81,15 @@ The FFTW and CUDA modes are more memory intensive than the Java mode.
 MIST will attempt to avoid out of memory problems by detecting the available memory and adjusting the execution accordingly. MIST will first attempt to store all the image tiles in the image grid in memory to prevent spending time re-reading. If there is not enough memory to do this, it will enable the releasing of image tiles which will result in holding just the memory pool size images in memory and re-reading image tiles as required. If there is still not enough memory, MIST will lower the number of compute threads being used to reduce the size of the required memory pool. If all these strategies fail, MIST will run the stitching using a sequential Java version which requires enough memory to hold two images and two FFT data arrays. 
 
 ####Java Mode
+The memory required by Java mode can be computed using the following formula, given the following four inputs.
+
+- **w** = Image Grid Width
+- **h** = Image Grid Height
+- **n** = Number Threads Used
+- **s** = Image Tile Size in MB
+
+Memory Required (MB) = 6**s**\(min\(**w**,**h**\) + **n** + 2\) + 4**s**
+
 If the Java mode does not have enough memory, try increasing the amount of memory Java is allowed to use. 
 
 If MIST is being run through ImageJ/Fiji there is a menu option controlling the amount memory it is allowed to use. Select the menu option "Edit" >> "Options" >> "Memory & Threads ..." which opens a dialog box containing an option "Maximum memory:" in MB. Increase this value and select "Ok". A reasonable value is about 75% of the available system memory. Restart Fiji to apply the new memory limit and re-launch MIST to see if the memory problem persists. 
@@ -89,11 +99,32 @@ The Fiji FAQ has a [question](http://fiji.sc/Frequently_Asked_Questions#How_do_I
 For more advanced Fiji memory management information see the [Java Options](http://fiji.sc/Java_Options) page maintained by the Fiji developers.
 
 ####FFTW Mode
+The memory required by FFTW mode can be computed using the following formula, given the following four inputs.
+
+- **w** = Image Grid Width
+- **h** = Image Grid Height
+- **n** = Number Threads Used
+- **s** = Image Tile Size in MB
+
+Memory Required (MB) = 10**s**\(min\(**w**,**h**\) + **n** + 2\) + 32**sn**
+
 The FFTW mode has a memory pool that holds two types of image data, the 16bit image pixel data, and the double complex FFT data. The size of the memory pool is determined by the size of the image grid being stitched. Memory pool size = min(gridHeight, gridWidth) + 2 + numWorkThreads. MIST iterates over the image grid in a pattern that allows the reuse of the FFT data to prevent requiring the re-computation of any FFT. There is a potential additional numWorkThreads copies of the image pixel data if the input images are not 16bit and a conversion is required from the original format to 16bit.
 
 Unlike the Java mode, FFTW allocates native system memory in addition to memory within the JVM. When determining the available memory, MIST relies on the available JVM memory as an estimation of the available system memory.
 
 ####CUDA Mode
+The memory required by CUDA mode can be computed using the following formula, given the following five inputs.
+
+- **w** = Image Grid Width
+- **h** = Image Grid Height
+- **n** = Number Threads Used
+- **s** = Image Tile Size in MB
+- **g** = Number of GPUs Used
+
+CPU Memory Required (MB) = 2**s**\(min\(**w**,**h**\) + **n** + 2\) + 24**sg**
+
+GPU Memory Required (MB) = 8**s**\(min\(**w**,**h**\) + **n** + 2\) + 24**s** + 48**s**
+
 The CUDA mode has two types of memory, pinned memory that exists on both the GPU and the CPU and GPU resident memory. In addition to the pinned memory, the CUDA version needs enough CPU side memory to hold the pixel data for each image tile in the memory pool. For pinned memory, there are two double precision arrays the size of the images, and two integer arrays the size of the images. This memory is per GPU, not per memory pool element. The GPU resident memory required consists of four double precision arrays the same size of the images and one double complex array the size of the image per memory pool element. The size of the memory pool is defined by the size of the image grid, min(gridHeight, gridWidth) + 2. On the CPU side, one image tile (at 16bit precision) needs to be stored per memory pool element.
 
 Unlike the Java mode, CUDA allocates native memory on the GPU in addition to memory within the JVM. 
@@ -266,6 +297,21 @@ MIST does not currently support the direct stitching of multiple image channels.
 However, by taking advantage of the assemble from metadata functionality one can perform the same task. If you have a dataset with two channels that you want to stitch, first select which channel to use for stitching. Setup and run MIST for this channel. To assemble the second channel using the same translations the first channel generated, re-launch MIST. In the input tab update the **Filename Pattern** to reflect the second channel. Select **Assemble From Metadata**. In the output tab keep the same **Output Directory** and **Metadata Directory**. Change the output filename prefix to something different than what was used for the first channel. Select **Begin Stitching** and MIST will use the global positions file it finds in the **Metadata Directory** to assemble the new channel into a stitched image. So long as the **filename Prefix** is different per channel there should be no name conflicts.
 
 The global positions metadata file is what MIST uses to assemble from metadata. If you want to put each channel into a different **Output Directory** and **Metadata Directory**, simply ensure that you have copied the global positions text file into the **Metadata Directory** of the channel you are trying to assemble from metadata.
+
+
+***
+##Stitching using a Macro Script
+ImageJ/Fiji has the ability to record and run Macro script to automate tasks. See an [Introduction to Macro Programming](http://fiji.sc/Introduction_into_Macro_Programming) for a general overview of macro programming in Fiji. 
+
+To create a MIST stitching macro use the macro recorder.
+
+Select "Plugins" >> "Macros" >> "Record"
+
+This will open a window showing the macro script version of any commands you run in Fiji. 
+
+Open the MIST plugin and setup the parameters to run your experiment and select "Begin".
+
+The macro recorder should capture the information required to run MIST from a macro script. The captured command can be copied to a macro script and modified to run MIST from a macro.
 
 
 ***

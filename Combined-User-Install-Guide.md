@@ -406,13 +406,15 @@ Once the CUDA toolkit is installed a computer restart might be required before s
 3. [What image types can MIST handle](#what-image-types-can-mist-handle)
 4. [My stitching results look incorrect](#my-stitching-results-look-incorrect)
 5. [What if the output stitched image is too big to be saved](#what-if-the-output-stitched-image-is-too-big-to-be-saved)
-6. [The FFTW version does not work](#the-fftw-version-does-not-work)
-7. [My stitching performance is not good](#my-stitching-performance-is-not-good)
-8. [I have a GPU in my machine but it is not showing up](#i-have-a-gpu-in-my-machine-but-it-is-not-showing-up)
-9. [How to stitch from metadata](#how-to-stitch-from-metadata)
-10. [Stitching Time-Slices](#stitching-time-slices)
-11. [Stitching Multiple Channels](#stitching-multiple-channels)
-12. [Submitting issue or bug report](#submitting-issue-or-bug-report)
+6. [I installed the CUDA toolkit, but I am getting a CUDA Exception](#i-installed-the-cuda-toolkit-but-i-am-getting-a-cuda-exception)
+7. [The FFTW version does not work](#the-fftw-version-does-not-work)
+8. [My stitching performance is not good](#my-stitching-performance-is-not-good)
+9. [I have a GPU in my machine but it is not showing up](#i-have-a-gpu-in-my-machine-but-it-is-not-showing-up)
+10. [How to stitch from metadata](#how-to-stitch-from-metadata)
+11. [Stitching Time-Slices](#stitching-time-slices)
+12. [Stitching Multiple Channels](#stitching-multiple-channels)
+13. [Stitching using a Macro Script](#stitching-using-a-macro-script)
+13. [Submitting issue or bug report](#submitting-issue-or-bug-report)
 
 
 
@@ -473,13 +475,22 @@ The mode selection exists in the Advance options tab in the GUI. Auto mode uses 
 
 The FFTW and CUDA modes are more memory intensive than the Java mode.
 
-**If you are having memory problems first attempt to stitch using the slower, but less memory intensive Java mode.**
+**If you are having memory problems first attempt to stitch using the less memory intensive Java mode.**
 
 ####General Memory Management
 MIST will attempt to avoid out of memory problems by detecting the available memory and adjusting the execution accordingly. MIST will first attempt to store all the image tiles in the image grid in memory to prevent spending time re-reading. If there is not enough memory to do this, it will enable the releasing of image tiles which will result in holding just the memory pool size images in memory and re-reading image tiles as required. If there is still not enough memory, MIST will lower the number of compute threads being used to reduce the size of the required memory pool. If all these strategies fail, MIST will run the stitching using a sequential Java version which requires enough memory to hold two images and two FFT data arrays. 
 
 ####Java Mode
-If the Java mode does not have enough memory the first try increasing the amount of memory Java is allowed to use. 
+The memory required by Java mode can be computed using the following formula, given the following four inputs.
+
+- **w** = Image Grid Width
+- **h** = Image Grid Height
+- **n** = Number Threads Used
+- **s** = Image Tile Size in MB
+
+Memory Required (MB) = 6**s**\(min\(**w**,**h**\) + **n** + 2\) + 4**s**
+
+If the Java mode does not have enough memory, try increasing the amount of memory Java is allowed to use. 
 
 If MIST is being run through ImageJ/Fiji there is a menu option controlling the amount memory it is allowed to use. Select the menu option "Edit" >> "Options" >> "Memory & Threads ..." which opens a dialog box containing an option "Maximum memory:" in MB. Increase this value and select "Ok". A reasonable value is about 75% of the available system memory. Restart Fiji to apply the new memory limit and re-launch MIST to see if the memory problem persists. 
 
@@ -488,12 +499,33 @@ The Fiji FAQ has a [question](http://fiji.sc/Frequently_Asked_Questions#How_do_I
 For more advanced Fiji memory management information see the [Java Options](http://fiji.sc/Java_Options) page maintained by the Fiji developers.
 
 ####FFTW Mode
+The memory required by FFTW mode can be computed using the following formula, given the following four inputs.
+
+- **w** = Image Grid Width
+- **h** = Image Grid Height
+- **n** = Number Threads Used
+- **s** = Image Tile Size in MB
+
+Memory Required (MB) = 10**s**\(min\(**w**,**h**\) + **n** + 2\) + 32**sn**
+
 The FFTW mode has a memory pool that holds two types of image data, the 16bit image pixel data, and the double complex FFT data. The size of the memory pool is determined by the size of the image grid being stitched. Memory pool size = min(gridHeight, gridWidth) + 2 + numWorkThreads. MIST iterates over the image grid in a pattern that allows the reuse of the FFT data to prevent requiring the re-computation of any FFT. There is a potential additional numWorkThreads copies of the image pixel data if the input images are not 16bit and a conversion is required from the original format to 16bit.
 
 Unlike the Java mode, FFTW allocates native system memory in addition to memory within the JVM. When determining the available memory, MIST relies on the available JVM memory as an estimation of the available system memory.
 
 ####CUDA Mode
-The CUDA mode has two types of memory, pinned memory that exists on both the GPU and the CPU, and GPU resident memory. In addition to the pinned memory, the CUDA version needs enough CPU side memory to hold the pixel data for each image tile in the memory pool. For pinned memory, there are two double precision arrays the size of the images, and two integer arrays the size of the images. This memory is per GPU, not per memory pool element. The GPU resident memory required consists of four double precision arrays the same size of the images and one double complex array the size of the image per memory pool element. The size of the memory pool is defined by the size of the image grid, min(gridHeight, gridWidth) + 2. On the CPU side, one image tile (at 16bit precision) needs to be stored per memory pool element.
+The memory required by CUDA mode can be computed using the following formula, given the following five inputs.
+
+- **w** = Image Grid Width
+- **h** = Image Grid Height
+- **n** = Number Threads Used
+- **s** = Image Tile Size in MB
+- **g** = Number of GPUs Used
+
+CPU Memory Required (MB) = 2**s**\(min\(**w**,**h**\) + **n** + 2\) + 24**sg**
+
+GPU Memory Required (MB) = 8**s**\(min\(**w**,**h**\) + **n** + 2\) + 24**s** + 48**s**
+
+The CUDA mode has two types of memory, pinned memory that exists on both the GPU and the CPU and GPU resident memory. In addition to the pinned memory, the CUDA version needs enough CPU side memory to hold the pixel data for each image tile in the memory pool. For pinned memory, there are two double precision arrays the size of the images, and two integer arrays the size of the images. This memory is per GPU, not per memory pool element. The GPU resident memory required consists of four double precision arrays the same size of the images and one double complex array the size of the image per memory pool element. The size of the memory pool is defined by the size of the image grid, min(gridHeight, gridWidth) + 2. On the CPU side, one image tile (at 16bit precision) needs to be stored per memory pool element.
 
 Unlike the Java mode, CUDA allocates native memory on the GPU in addition to memory within the JVM. 
 
@@ -535,9 +567,9 @@ If MIST estimates an unreasonably large **Stage Repeatability** it is advisable 
 **Stage Repeatability** is measured in pixels.
 
 ####Noisy Input Images
-If the images being stitched contain a high level of noise MIST can have trouble stitching.
+If the images being stitched contain a high level of noise, MIST can have trouble stitching.
 
-Two potential solutions are covered here:
+Two potential solutions:
 
 1. Set the advanced parameter **Number of FFT Peaks** \(default: 2\) which determines how many potential translations are tested looking for an optimal one. In noisy datasets increasing this value can improve the stitching at the cost of compute time.
 
@@ -556,7 +588,7 @@ MIST is written in Java which has a maximum size for any array. The ImageJ image
 
 In other words, the image height in pixels multiplied by the image width in pixels must be less than 2147483647.
 
-If the resulting stitched image cannot be saved using MIST there are two ways to get around this. The first is to stitch a sub-gid using the sub-grid options tab. This will stitch a smaller region and if that region is smaller than the maximum size the iamge can be saved. The other option is to stitch the full grid without saving or displaying the resulting stitched image. This will allow MIST to stitch the images and generate the global positions metadata file. This file contains the global positions of every image in the grid. It can then be parsed and assembled using another software package.
+If the resulting stitched image cannot be saved using MIST there are two ways to get around this. The first is to stitch a sub-gid using the sub-grid options tab. This will stitch a smaller region and if that region is smaller than the maximum size then that image can be saved. The other option is to stitch the full grid without saving or displaying the resulting stitched image. This will allow MIST to stitch the images and generate the global positions metadata file. This file contains the global positions of every image in the grid. It can then be parsed and assembled using another software package.
 
 
 ***
@@ -668,6 +700,21 @@ The global positions metadata file is what MIST uses to assemble from metadata. 
 
 
 ***
+##Stitching using a Macro Script
+ImageJ/Fiji has the ability to record and run Macro script to automate tasks. See an [Introduction to Macro Programming](http://fiji.sc/Introduction_into_Macro_Programming) for a general overview of macro programming in Fiji. 
+
+To create a MIST stitching macro use the macro recorder.
+
+Select "Plugins" >> "Macros" >> "Record"
+
+This will open a window showing the macro script version of any commands you run in Fiji. 
+
+Open the MIST plugin and setup the parameters to run your experiment and select "Begin".
+
+The macro recorder should capture the information required to run MIST from a macro script. The captured command can be copied to a macro script and modified to run MIST from a macro.
+
+
+***
 ##Submitting issue or bug report
 The code for MIST is being stored and managed on Github which has the functionality to report and track issues. To report a bug go to the [MIST Github page](https://github.com/NIST-ISG/MIST) and select "Issues" on the right hand side of the page. Or go directly to the [Issues page](https://github.com/NIST-ISG/MIST/issues). To create a new issue select the green "New Issue" button on the top right side of the page.
 
@@ -683,4 +730,3 @@ When posting in issue please be as specific as you can and if possible include t
 
 
 If you have questions or issues regarding MIST feel free to email the developers at: nist-mist@nist.gov
-
