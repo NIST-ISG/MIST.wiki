@@ -92,7 +92,7 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 
 > \* **Direction** - The direction the microscope moves. Possible options: **Vertical Combing**, **Vertical Continuous**, **Horizontal Combing**, and **Horizontal Continuous**.
 
-> **Assemble from metadata** - Generates the image mosaic using metadata from a previous run. **Important**:_You must specify the metadata directory in the [output tab](#output-parameters) to refer to the metadata directory of your previous run._
+> **Assemble from metadata** - Generates the image mosaic using metadata from a previous run. **Important**: You must specify the global-positions file to use in the **Global Positions File** field. If your **Filename Pattern** has a time slice iterator "{tt}" the global-positions file specified must also.
 
 > \* **Grid Width** - The number of images in a row (The number of columns, the width of the image grid)
 
