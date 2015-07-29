@@ -41,7 +41,7 @@ In this section, we will walk through setting up running MIST on one of the 5x5 
 7. Select the Output tab and update **Output Directory** and **Metadata Directory** to define where the output files are to be saved
 8. Set **Blending Mode**: to 'Overlay'
 8. Update **Display Stitched Image** and **Save Full Stitched Image** to selected/enabled
-9. To check the parameters defining the image grid, select **Preview Mosaic With No Overlap** which should generate and display a zero percent overlap tiling of the input images
+9. To check the parameters defining the image grid, select **Preview (0% overlap)** which should generate and display a zero percent overlap tiling of the input images
 10. Click **Begin Stitching** to launch
 11. Compare the newly generated stitched image to the reference stitched image shipped with the test dataset
   1. Open '\[extractionPath\]/Small_Fluorescent_Test_Dataset/stitched-image/img-stitched-0.tif' in Fiji.
@@ -64,14 +64,43 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 
 > **Save Params** Button - Saves all parameters in MIST to a file.
 
+> **Preview (0% overlap)** Button - Opens the image mosaic into Fiji assuming 0% overlap.
+
 > **Begin Stitching** Button - Launches the stitching experiment.
 
 > **Load Params** Button - Loads parameters from a file. Note: _Supports loading the statistics file that is generated after each experiment._
 
-> \* **Filename Pattern Type** - Used to specify the type of filename pattern. Possible options: **Sequential** and **Row-Column**. We support all filename types that ImageJ supports. For a list of supported types, please refer to [ImageJ User Guide](http://rsb.info.nih.gov/ij/docs/guide/146-7.html).
+> \* **Filename Pattern Type** - Used to specify the type of filename pattern used in the acquired images. Possible options: **Sequential** and **Row-Column**. 
 
-> \* **Filename Pattern** - Used to load images from a directory. Changes based on the **Filename Pattern Type**. The character "%" cannot be used as part of a filename pattern.
-> * If the **Filename Pattern Type** = **Sequential**, then the **Filename Pattern** expects sequential style numbering.
+> Sequential:
+
+>         Sequential pattern images have a single number representing their position within the image grid. 
+>         Example: img_pos001_c01.tif = img_pos{ppp}_c01.tif
+>         {ppp} - Special text that represents position numbering between 0 and 999. Increase the number of p's to represent larger numbers. 
+>
+> Row-Column:
+
+>         Row-Column pattern images have a pair of numbers representing their position within the image grid.
+>         Example: img_r01_c01.tif = img_r{rr}_c{cc}.tif
+>         {rr} - Special text that represents row numbering between 0 and 99. Increase the number of r's to represent larger numbers. 
+>         {cc} - Special text that represents column numbering between 0 and 99. Increase the number of c's to represent larger numbers. 
+
+> \* **Starting Point** - The starting point of the microscope scan. Possible options: **Upper Left**, **Upper Right**, **Lower Left**, and **Lower Right**. This specifies the origin for the grid of images.
+
+> \* **Direction** - The direction and pattern of the microscope motion during acquisition. Possible options: **Vertical Combing**, **Vertical Continuous**, **Horizontal Combing**, and **Horizontal Continuous**.
+
+> \* **Grid Width** - The number of images in a row (The number of columns, the width of the image grid)
+
+> \* **Grid Height** - The number of images in a column. (The number of rows, the height of the image grid)
+
+> **Timeslices** - The number of timeslices to stitch. Leave this field blank to stitch all timeslices. To stitch timeslices you must add the spcial format text **{ttt}** to the **File Pattern**. This input supports a comma separated list and/or a range using a '-'.
+>          Example: "1-25,35,45" stitches timeslices 1 through 25, 35, and 45.
+
+> **Discover Width/Height** Button - Attempts to automatically discover the width and height of a row-column filename pattern type acquisition given a valid filename pattern and image directory.
+
+
+> \* **Filename Pattern** - Used to load images from a directory. Changes based on the **Filename Pattern Type**. Important: the character "%" cannot be used as part of a filename pattern.
+> * If the **Filename Pattern Type** = **Sequential**, then the **Filename Pattern** expects sequential style numbering. We support all filename types that ImageJ supports. For a list of supported types, please refer to [ImageJ User Guide](http://rsb.info.nih.gov/ij/docs/guide/146-7.html)
 
 >         Example 1: Img_pos0001_c01.tif = Img_pos{pppp}_c01.tif
 >         Examples 2: Img_pos001_time001.tif = Img_pos{ppp}_time{ttt}.tif
@@ -88,18 +117,11 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 
 > \* **Image Directory** - The directory where the source images are located. Select browse to open a directory browser.
 
-> \* **Starting Point** - The starting point of the microscope scan. Possible options: **Upper Left**, **Upper Right**, **Lower Left**, and **Lower Right**.
+> **Assemble from metadata** - Generates the image mosaic using metadata from a previous run. **Important**: You must specify the global-positions file to use in the **Global Positions File** field. If your **Filename Pattern** has a time slice iterator "{tt}" then the global-positions file specified must also.
 
-> \* **Direction** - The direction the microscope moves. Possible options: **Vertical Combing**, **Vertical Continuous**, **Horizontal Combing**, and **Horizontal Continuous**.
+> **Global Positions File** - The filepath to the global-positions file to use in assembling from metadata. Note: this must be the filepath of an individual global-positions file, not the directory containing a global-positions file. Note: If you **Filename Pattern** has a time slice iterator "{tt}" then the global-positions file specified must also.
 
-> **Assemble from metadata** - Generates the image mosaic using metadata from a previous run. **Important**: You must specify the global-positions file to use in the **Global Positions File** field. If your **Filename Pattern** has a time slice iterator "{tt}" the global-positions file specified must also.
 
-> \* **Grid Width** - The number of images in a row (The number of columns, the width of the image grid)
-
-> \* **Grid Height** - The number of images in a column. (The number of rows, the height of the image grid)
-
-> **Timeslices** - The number of timeslices to stitch. Leave this field blank to stitch all timeslices. To stitch timeslices you must add the spcial format text **{ttt}** to the **File Pattern**. This input supports a comma separated list and/or a range using a '-'.
->          Example: "1-25,35,45" stitches timeslices 1 through 25, 35, and 45.
 ***
 
 #### Output Parameters
@@ -112,21 +134,14 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 > Files that are saved:
 > * **{namePrefix}**stitched-**{#}**.tiff
 > * **{namePrefix}**statistics.txt
-
+> * global-positions-**{#}**.txt
+> * relative-positions-**{#}**.txt
+> * relative-positions-no-optimization-**{#}**.txt
+> * hillclimb-startings-positions-**{#}**.txt
 >         {namePrefix} - the prefix used in "Filename Prefix"
 >         {#} - The timeslice number (0 if no timeslices are used)
 
 > **Filename Prefix** - The prefix given to output files.
-
-> **Metadata Directory** - The directory where metadata is written.
-
-> Files that are saved:
-> * global-positions-{#}.txt
-> * relative-positions-{#}.txt
-> * relative-positions-no-optimization-{#}.txt
-> * hillclimb-startings-positions-{#}.txt
-
->         {#} - The timeslice number (0 if no timeslices are used)
 
 > **Blending mode** - Selects the blending mode to be used for computing the mosaic image.
 > Blending Types:
@@ -141,8 +156,6 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 > **Save Full Stitched Image** - Writes the blended image mosaic to the **Output Directory**.
 
 > **Update** Button - Updates the estimated stitched image file size.
-
-> **Preview Mosaic With No Overlap** - Opens the image mosaic into Fiji assuming 0% overlap.
 
 > **Warning**: _Large image grids can cause out of memory errors. If the number of pixels in the output stitched image exceeds 2147483647 (2<sup>31</sup>-1), then the stitched image must be exported using an alternative method. (imagePixelWidth*imagePixelHeight < 2147483647)_
 
@@ -166,8 +179,6 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 #### Advanced Parameters (optional)
 ![](images/AdvancedWindow.png)
 
-> **Number of FFT Peaks** - Specifies the number of peaks to check when computing the phase correlation image alignment method. We have determined that modifying this value can yield more accurate pre-optimization displacements. This value should not exceed 10. (Default: 2)
-
 > **Stage Repeatability** - Sets the stage repeatability variable when computing the global optimization. This value is used to represent the repeatability of the microscope stage movement. It is used for determining the search space of the hill climbing algorithm.
 
 > **Horizontal overlap** - Sets the horizontal overlap variable when computing the global optimization. This value is used to filter translations as good or bad. Good translations are used to identify the optimal starting position for the hill climbing algorithm. Setting this value can improve the accuracy of the image mosaic.
@@ -176,12 +187,33 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 
 > **Overlap uncertainty** - Sets the overlap uncertainty variable when computing the global optimization. This value is used to specify the range when filtering translations as good or bad. It is used in conjunction with the horizontal and vertical overlap variables.
 
+> **Number of FFT Peaks** - Specifies the number of peaks to check when computing the phase correlation image alignment method. We have determined that modifying this value can yield more accurate pre-optimization displacements. This value should not exceed 10. (Default: 2)
+
+> **Log Level** - Sets the log level for the user interface and the stitching execution.
+> Possible Options:
+> * None - No logging
+> * Mandatory - Logs important information
+> * Helpful - Logs helpful information
+> * Info - Logs informative information
+> * Verbose - Logs all information
+
+> _Note: The lower logging stack includes the logging levels above. Example: Helpful, includes Mandatory._
+
+> **Debug Level** - Sets the debug level for the user interface and the stitching execution.
+> Possible Options:
+> * None - No debug logging
+> * Mandatory - Logs important debug information
+> * Helpful - Logs helpful debug information
+> * Info - Logs informative debug information
+> * Verbose - Logs all debug information
+
+> _Note: The lower logging stack includes the logging levels above. Example: Helpful, includes Mandatory._
+
 > **Stitching Program** - Selects which type of program to execute.
 > * Auto - Determine which program to use. First checks if FFTW is available, if it is not then it falls back to Java.
 > * Java - Uses the pure java implementation. This version uses single precision values, but is not as accurate as FFTW and CUDA.
 > * FFTW - Uses FFTW libraries.
 > * CUDA - Uses NVIDIA CUDA GPUs.
-
 ***
 
 ##### Java Execution
@@ -236,27 +268,7 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 #### Help
 ![](images/HelpWindow.png)
 
-> **Log Level** - Sets the log level for the user interface and the stitching execution.
-> Possible Options:
-> * None - No logging
-> * Mandatory - Logs important information
-> * Helpful - Logs helpful information
-> * Info - Logs informative information
-> * Verbose - Logs all information
-
-> _Note: The lower logging stack includes the logging levels above. Example: Helpful, includes Mandatory._
-
-> **Debug Level** - Sets the debug level for the user interface and the stitching execution.
-> Possible Options:
-> * None - No debug logging
-> * Mandatory - Logs important debug information
-> * Helpful - Logs helpful debug information
-> * Info - Logs informative debug information
-> * Verbose - Logs all debug information
-
-> _Note: The lower logging stack includes the logging levels above. Example: Helpful, includes Mandatory._
-
-> **Open Help (PDF)** - Opens this document in PDF format.
+> **Open Local Help Documentation** - Opens this document without an Internet connection.
 
 ***
 ### MIST Status Frame
