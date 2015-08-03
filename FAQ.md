@@ -14,7 +14,7 @@
 11. [Stitching Time-Slices](#stitching-time-slices)
 12. [Stitching Multiple Channels](#stitching-multiple-channels)
 13. [Stitching using a Macro Script](#stitching-using-a-macro-script)
-14. [What is Stage Repeatability](#what-is-Stage-Repeatability)
+14. [What is Stage Repeatability](#what-is-stage-repeatability)
 15. [Submitting issue or bug report](#submitting-issue-or-bug-report)
 
 
