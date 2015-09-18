@@ -2,23 +2,23 @@
 
 ## Contents
 
-
-1. [MIST User Guide](#mist-user-guide)
- 1. [Contents](#contents)
-  1. [Launching MIST](#launching-mist)
-  2. [Installation Validation Test](#installation-validation-test)
-  3. [MIST Graphical User Interface](#mist-graphical-user-interface)
-   1. [Input Parameters](#input-parameters)
-   2. [Output Parameters](#output-parameters)
-   3. [Subgrid Parameters](#subgrid-parameters)
-   4. [Advanced Parameters (optional)](#advanced-parameters-optional)
-    1. [Java Execution](#java-execution)
-    2. [FFTW Execution](#fftw-execution)
-    3. [CUDA Execution](#cuda-execution)
-   5. [Help](#help)
-  4. [MIST Status Frame](#mist-status-frame)
+#### [User Guide](#mist-user-guide)
+1. [Contents](#contents)
+1. [Launching MIST](#launching-mist)
+2. [Installation Validation Test](#installation-validation-test)
+3. [MIST Graphical User Interface](#mist-graphical-user-interface)
+ 1. [Input Parameters](#input-parameters)
+ 2. [Output Parameters](#output-parameters)
+ 3. [Subgrid Parameters](#subgrid-parameters)
+ 4. [Advanced Parameters (optional)](#advanced-parameters-optional)
+  1. [Java Execution](#java-execution)
+  2. [FFTW Execution](#fftw-execution)
+  3. [CUDA Execution](#cuda-execution)
+ 5. [Help](#help)
+4. [MIST Status Frame](#mist-status-frame)
 
 ***
+#### [Install Guide](#mist-plugin-installation)
 2. [MIST Plugin Installation](#mist-plugin-installation)
   1. [Update Site Installation](#update-site-installation)
   2. [Manual Installation](#manual-installation)
@@ -29,7 +29,7 @@
   1. [CUDA Toolkit v6.5 installation on Windows/Linux/MacOSX](#cuda-toolkit-v65-installation-on-windowslinuxmacosx)
 
 ***
-5. [MIST FAQ](#mist-faq)
+#### [FAQ](#mist-faq)
  1. [Contents](#contents)
  2. [My image filename pattern does not work](#my-image-filename-pattern-does-not-work)
    1. [Sequential](#sequential)
