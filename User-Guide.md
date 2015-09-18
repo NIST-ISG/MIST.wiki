@@ -70,20 +70,20 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 
 > **Load Params** Button - Loads parameters from a file. Note: _Supports loading the statistics file that is generated after each experiment._
 
-> \* **Filename Pattern Type** - Used to specify the type of filename pattern used in the acquired images. Possible options: **Sequential** and **Row-Column**. 
+> \* **Filename Pattern Type** - Used to specify the type of filename pattern used in the acquired images. Possible options: **Sequential** and **Row-Column**.
 
 > Sequential:
 
->         Sequential pattern images have a single number representing their position within the image grid. 
+>         Sequential pattern images have a single number representing their position within the image grid.
 >         Example: img_pos001_c01.tif = img_pos{ppp}_c01.tif
->         {ppp} - Special text that represents position numbering between 0 and 999. Increase the number of p's to represent larger numbers. 
+>         {ppp} - Special text that represents position numbering between 0 and 999. Increase the number of p's to represent larger numbers.
 >
 > Row-Column:
 
 >         Row-Column pattern images have a pair of numbers representing their position within the image grid.
 >         Example: img_r01_c01.tif = img_r{rr}_c{cc}.tif
->         {rr} - Special text that represents row numbering between 0 and 99. Increase the number of r's to represent larger numbers. 
->         {cc} - Special text that represents column numbering between 0 and 99. Increase the number of c's to represent larger numbers. 
+>         {rr} - Special text that represents row numbering between 0 and 99. Increase the number of r's to represent larger numbers.
+>         {cc} - Special text that represents column numbering between 0 and 99. Increase the number of c's to represent larger numbers.
 
 > \* **Starting Point** - The starting point of the microscope scan. Possible options: **Upper Left**, **Upper Right**, **Lower Left**, and **Lower Right**. This specifies the origin for the grid of images.
 
@@ -173,6 +173,8 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 > **Extent Width**- The width for the subgrid.
 
 > **Extent Height** - The height for the subgrid.
+
+> **Suppress SubGrid Warning Dialog Box** - suppress the warning dialog box that gets displayed when stitching a subgrid. The warning dialog is useful if you infrequently stitch subgrids to prevent inadvertently stitching a subgrid.
 
 ***
 

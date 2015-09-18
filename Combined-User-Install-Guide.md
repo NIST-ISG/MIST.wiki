@@ -174,6 +174,8 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 
 > **Extent Height** - The height for the subgrid.
 
+> **Suppress SubGrid Warning Dialog Box** - suppress the warning dialog box that gets displayed when stitching a subgrid. The warning dialog is useful if you infrequently stitch subgrids to prevent inadvertently stitching a subgrid.
+
 ***
 
 #### Advanced Parameters (optional)
