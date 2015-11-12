@@ -170,11 +170,13 @@ If MIST estimates an unreasonably large **Stage Repeatability** it is advisable 
 #### Noisy Input Images
 If the images being stitched contain a high level of noise, MIST can have trouble stitching.
 
-Two potential solutions:
+Three potential solutions:
 
-1. Set the advanced parameter **Number of FFT Peaks** \(default: 2\) which determines how many potential translations are tested looking for an optimal one. In noisy datasets increasing this value can improve the stitching at the cost of compute time.
+1. Enable double precision computation within the Advanced tab. This is unlikely to solve the problem, but it will not decrease the stitching accuracy. Normally double precision computation is left off because it requires more memory without providing much (if any) accuracy increase.
 
-2. Pre-filter the images to remove the noise before stitching. Since there are many varieties of de-noising filters, the selection and application of a reasonable one is up to the user.
+2. Set the advanced parameter **Number of FFT Peaks** \(default: 2\) which determines how many potential translations are tested looking for an optimal one. In noisy datasets increasing this value can improve the stitching at the cost of compute time.
+
+3. Pre-filter the images to remove the noise before stitching. Since there are many varieties of de-noising filters, the selection and application of a reasonable one is up to the user.
 
 If pre-filtering is used it is possible to generate a stitched image from the original images using the global positions computed from the filtered images. This is done by first stitching the filtered images \(to generate the global positions metadata file\) and then assembling together the stitched image from the original images and the global positions from the filtered images. See the question on [how to stitch from metadata](#how-to-stitch-from-metadata) for details on how to perform stitching from metadata.
 
