@@ -88,7 +88,7 @@ In this section, we will walk through setting up running MIST on one of the 5x5 
   4. **Grid Width**: '5'
   5. **Grid Height**: '5'
 6. Modify **Image Directory** to '\[extractionPath\]/Small_Fluorescent_Test_Dataset/image-tiles'
-7. Select the Output tab and update **Output Directory** and **Metadata Directory** to define where the output files are to be saved
+7. Select the Output tab and update **Output Directory** to define where the output files are to be saved
 8. Set **Blending Mode**: to 'Overlay'
 8. Update **Display Stitched Image** and **Save Full Stitched Image** to selected/enabled
 9. To check the parameters defining the image grid, select **Preview (0% overlap)** which should generate and display a zero percent overlap tiling of the input images
@@ -241,6 +241,8 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 
 > **Number of FFT Peaks** - Specifies the number of peaks to check when computing the phase correlation image alignment method. We have determined that modifying this value can yield more accurate pre-optimization displacements. This value should not exceed 10. (Default: 2)
 
+> **Use Double Precision?** - Specifies whether the FFTs and other stitching computation is done using 32bit floats of 64bit doubles. The default is 32bit, but if you are not getting a satisfactory stitching try using double precision.
+
 > **Log Level** - Sets the log level for the user interface and the stitching execution.
 > Possible Options:
 > * None - No logging
@@ -362,7 +364,7 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 ***
 # MIST Plugin Installation
 
-Installing the plugin into [Fiji](http://fiji.sc/Fiji) is simplified using Fiji's update site manager. If the machine is not configured for the network then please refer to the [manual installation](https://github.com/NIST-ISG/MIST/wiki/Install-Guide#manual-installation).
+Installing the plugin into [Fiji](http://fiji.sc/Fiji) is simplified using Fiji's update site manager. If the machine is not configured for the network then please refer to the [manual installation](#manual-installation).
 
 
 ### Update Site Installation
@@ -405,10 +407,13 @@ Note: _64-bit Windows systems should be able to run the FFTW version without add
 ## FFTW Installation on Unix (64-bit Mac OSX/Linux)
 
 1. Download fftw-3.3.4.tar.gz from http://www.fftw.org/download.html
-2. Extract source code to directory (tar xzvf fftw-3.3.4.tar.gz)
-3. From a terminal locate source code and run the following commands:
+2. Extract source code to directory (terminal command: "tar -xzvf fftw-3.3.4.tar.gz")
+3. From a terminal locate source code and run the following commands to compile the 32bit and 64bit versions:
 
 >         ./configure --enable-shared
+>         make
+>         sudo make install
+>         ./configure --enable-float --enable-shared
 >         make
 >         sudo make install
 
@@ -435,7 +440,7 @@ CUDA is the Compute Unified Device Architecture and is a language developed by N
 
 **Requirements:**
 
-1. NVIDIA GPU installed on your system
+1. NVIDIA GPU installed on your system (compute capability 3.0 or better, equivalent to Kepler architecture or newer)
 2. CUDA toolkit version 6.5
 3. Fiji 64-bit
 
@@ -456,9 +461,9 @@ Once the CUDA toolkit is installed a computer restart might be required before s
 
 ***
 ***
-#MIST FAQ
+# MIST FAQ
 
-##Contents
+## Contents
 1. [My image filename pattern does not work](#my-image-filename-pattern-does-not-work)
 2. [MIST encountered an Out of Memory problem](#mist-encountered-an-out-of-memory-problem)
 3. [What image types can MIST handle](#what-image-types-can-mist-handle)
@@ -478,14 +483,14 @@ Once the CUDA toolkit is installed a computer restart might be required before s
 
 
 ***
-##My image filename pattern does not work
+## My image filename pattern does not work
 The **Filename Pattern** is used to match specific image files within the **Image Directory**.
 
 There are two types of **Filename Pattern**, [Sequential](#sequential) and [Row-Column](#row-column), both of which can handle [Timeslices](#timeslices).
 
 MIST adopts the ImageJ/Fiji notation of using curly brackets "{" and "}" to denote a block of characters that are replaced with numbers. The block "{ppp}", where the character "p" is a placeholder for a number digit, represents numbers from 000 to 999. Each letter between two curly brackets is replaced with a digit between 0 and 9.
 
-####Sequential
+#### Sequential
 Sequential **Filename Pattern Type**s have only one set of curly brackets "{}" that denotes the image's position in the image grid. The special character "p" must be used between the curly brackets. Therefore, a valid sequential filename pattern must have one set of curly brackets "{p}" with at least one "p" character between the curly brackets.
 
 Examples:
@@ -498,7 +503,7 @@ Examples:
   * with a 6 digit numbering \(ex. Dataset01_000001.tif\)
   * Then a valid filename pattern is: "Dataset01\_000{ppp}.tif" or "Dataset01_{pppppp}.tif"
 
-####Row Column
+#### Row Column
 Row-column **Filename Pattern Type**s have two sets of curly brackets "{r}" "{c}". One block denotes the image's row index within the image grid and uses the special character "r". The other block denotes the image's column index within the image grid and uses the special character "c". For a valid row-column **Filename Pattern** there must be one "{r}" block with at least one "r" between the curly brackets and one "{c}" block with at least one "c" between the curly brackets.
 
 Examples:
@@ -509,7 +514,7 @@ Examples:
 
 The usage of "{p}" or "{r}" and "{c}" must match the **Filename Pattern Type** selected. If the **Filename Pattern** contains "{p}" the sequential **Filename Pattern Type** must be selected. If the **Filename Pattern** contains "{r}" and "{c}" then row-column **Filename Pattern Type** must be selected.
 
-####Timeslices
+#### Timeslices
 MIST can also handle stitching a series of independent 2D image grids. For example a time-lapse series of image grids. The time-slice stitching is controlled by an additional set of curly brackets in the **Filename Pattern** with the "{ttt}" special text. Setting the **Timeslices** field in the input tab of the MIST GUI controls which of the available time-slices will be stitched. The special text "{ttt}" must be used regardless of whether the independent 2D image grid are time slices of z stack slices.
 
 Examples:
@@ -521,7 +526,7 @@ Examples:
 
 
 ***
-##MIST encountered an Out of Memory problem
+## MIST encountered an Out of Memory problem
 There are four different execution modes MIST can run:
 
 * [Auto](#java-mode)
@@ -533,12 +538,12 @@ The mode selection exists in the Advance options tab in the GUI. Auto mode uses 
 
 The FFTW and CUDA modes are more memory intensive than the Java mode.
 
-**If you are having memory problems first attempt to stitch using the less memory intensive Java mode.**
+**If you are having memory problems first check to see whether you are using 32bit or 64bit computation by looking under the advanced tab and de-selecting the "Use Double Precision?" checkbox.**
 
-####General Memory Management
+#### General Memory Management
 MIST will attempt to avoid out of memory problems by detecting the available memory and adjusting the execution accordingly. MIST will first attempt to store all the image tiles in the image grid in memory to prevent spending time re-reading. If there is not enough memory to do this, it will enable the releasing of image tiles which will result in holding just the memory pool size images in memory and re-reading image tiles as required. If there is still not enough memory, MIST will lower the number of compute threads being used to reduce the size of the required memory pool. If all these strategies fail, MIST will run the stitching using a sequential Java version which requires enough memory to hold two images and two FFT data arrays.
 
-####Java Mode
+#### Java Mode
 The memory required by Java mode can be computed using the following formula, given the following four inputs.
 
 - **w** = Image Grid Width
@@ -556,7 +561,7 @@ The Fiji FAQ has a [question](http://fiji.sc/Frequently_Asked_Questions#How_do_I
 
 For more advanced Fiji memory management information see the [Java Options](http://fiji.sc/Java_Options) page maintained by the Fiji developers.
 
-####FFTW Mode
+#### FFTW Mode
 The memory required by FFTW mode can be computed using the following formula, given the following four inputs.
 
 - **w** = Image Grid Width
@@ -566,11 +571,11 @@ The memory required by FFTW mode can be computed using the following formula, gi
 
 Memory Required (MB) = 10**s**\(min\(**w**,**h**\) + **n** + 2\) + 32**sn**
 
-The FFTW mode has a memory pool that holds two types of image data, the 16bit image pixel data, and the double complex FFT data. The size of the memory pool is determined by the size of the image grid being stitched. Memory pool size = min(gridHeight, gridWidth) + 2 + numWorkThreads. MIST iterates over the image grid in a pattern that allows the reuse of the FFT data to prevent requiring the re-computation of any FFT. There is a potential additional numWorkThreads copies of the image pixel data if the input images are not 16bit and a conversion is required from the original format to 16bit.
+The FFTW mode has a memory pool that holds two types of image data, the 16bit image pixel data, and the double complex FFT data (or single complex if not using 64bit computation). The size of the memory pool is determined by the size of the image grid being stitched. Memory pool size = min(gridHeight, gridWidth) + 2 + numWorkThreads. MIST iterates over the image grid in a pattern that allows the reuse of the FFT data to prevent requiring the re-computation of any FFT. There is a potential additional numWorkThreads copies of the image pixel data if the input images are not 16bit and a conversion is required from the original format to 16bit.
 
 Unlike the Java mode, FFTW allocates native system memory in addition to memory within the JVM. When determining the available memory, MIST relies on the available JVM memory as an estimation of the available system memory.
 
-####CUDA Mode
+#### CUDA Mode
 The memory required by CUDA mode can be computed using the following formula, given the following five inputs.
 
 - **w** = Image Grid Width
@@ -583,18 +588,18 @@ CPU Memory Required (MB) = 2**s**\(min\(**w**,**h**\) + **n** + 2\) + 24**sg**
 
 GPU Memory Required (MB) = 8**s**\(min\(**w**,**h**\) + **n** + 2\) + 24**s** + 48**s**
 
-The CUDA mode has two types of memory, pinned memory that exists on both the GPU and the CPU and GPU resident memory. In addition to the pinned memory, the CUDA version needs enough CPU side memory to hold the pixel data for each image tile in the memory pool. For pinned memory, there are two double precision arrays the size of the images, and two integer arrays the size of the images. This memory is per GPU, not per memory pool element. The GPU resident memory required consists of four double precision arrays the same size of the images and one double complex array the size of the image per memory pool element. The size of the memory pool is defined by the size of the image grid, min(gridHeight, gridWidth) + 2. On the CPU side, one image tile (at 16bit precision) needs to be stored per memory pool element.
+The CUDA mode has two types of memory, pinned memory that exists on both the GPU and the CPU and GPU resident memory. In addition to the pinned memory, the CUDA version needs enough CPU side memory to hold the pixel data for each image tile in the memory pool. For pinned memory, there are two double (or singel) precision arrays the size of the images, and two integer arrays the size of the images. This memory is per GPU, not per memory pool element. The GPU resident memory required consists of four double (or single) precision arrays the same size of the images and one double (or single) complex array the size of the image per memory pool element. The size of the memory pool is defined by the size of the image grid, min(gridHeight, gridWidth) + 2. On the CPU side, one image tile (at 16bit precision) needs to be stored per memory pool element.
 
 Unlike the Java mode, CUDA allocates native memory on the GPU in addition to memory within the JVM.
 
 
 ***
-##What image types can MIST handle
+## What image types can MIST handle
 Any image type that Fiji/ImageJ can read. MIST uses the ImageJ image reader contained within Fiji/ImageJ. The relevant ImageJ image types and formats documentation can be found online in the ImageJ documentation. [ImageJ Documentation on Image Types](http://imagej.nih.gov/ij/docs/guide/146-7.html).
 
 
 ***
-##My stitching results look incorrect
+## My stitching results look incorrect
 The following are possible reasons for incorrect looking stitching:
 
 * [Incorrect Input Parameters](#incorrect-input-parameters)
@@ -603,19 +608,19 @@ The following are possible reasons for incorrect looking stitching:
 * [Noisy Input Images](#noisy-input-images)
 
 
-####Incorrect Input Parameters
+#### Incorrect Input Parameters
 The best way to verify the input parameters is by previewing the image grid using zero percent overlap between images. This allows you to visually check that neighboring regions look like they should overlap, and that the arrangement of images is reasonable.
 
 To preview a zero percent overlap mosaic go to the Output tab in the GUI and select **Preview Mosaic With No Overlap**. Visually ensure that the image grid looks properly organized. Check for corresponding image features between regions that should overlap. Common errors include an incorrect **Starting Point**, **Direction**, **Grid Width**, or **Grid Height**.
 
 If the zero percent overlap is taking too long to generate you can define a sub-grid using the Subgrid tab and the preview will only be generated for the subgrid.
 
-####Unexpected Image Overlap Variability
+#### Unexpected Image Overlap Variability
 The image tiles must be arranged in a rectangular grid and overlap with each other. The advanced parameter percent **Overlap Uncertainty** \(default: 5%\) reflects the uncertainty in the overlap between image tiles.
 
 Set the **Overlap Uncertainty** to reflect the variability in the overlaps between images in your dataset.
 
-####Bad Stage Repeatability Estimate
+#### Bad Stage Repeatability Estimate
 MIST estimates the **Stage Repeatability** of the mechanical XY-Stage used to acquire the image grid.
 
 The estimated repeatability is printed in the Log windows as well as in the statistics file saved in the **Metadata Directory**.
@@ -624,7 +629,7 @@ If MIST estimates an unreasonably large **Stage Repeatability** it is advisable 
 
 **Stage Repeatability** is measured in pixels.
 
-####Noisy Input Images
+#### Noisy Input Images
 If the images being stitched contain a high level of noise, MIST can have trouble stitching.
 
 Two potential solutions:
@@ -639,7 +644,7 @@ The developers are interested in problematic data sets. Issues with stitching ca
 
 
 ***
-##What if the output stitched image is too big to be saved
+## What if the output stitched image is too big to be saved
 MIST is written in Java which has a maximum size for any array. The ImageJ image writer that MIST relies on uses a Java array to store the pixel data imposing a limit on the size of images that can be saved.
 
 **If the number of pixels in the output stitched image exceeds 2147483647 (2<sup>31</sup>-1) then the stitched image cannot be saved.**
@@ -650,14 +655,14 @@ If the resulting stitched image cannot be saved using MIST there are two ways to
 
 
 ***
-##I installed the CUDA toolkit, but I am getting a CUDA Exception
+## I installed the CUDA toolkit, but I am getting a CUDA Exception
 Installing the CUDA toolkit might require a restart after the installation completes. If you attempt to run the MIST CUDA stitching before performing the restart you might get a CUDA Initialization error. If this happens restart your machine to allow the CUDA device to be initialized when MIST starts.
 
 Alternatively, ensure that you have the correct version of the CUDA toolkit installed. See the [Install Guide](https://github.com/NIST-ISG/MIST/wiki/Install-Guide) for details.
 
 
 ***
-##The FFTW version does not work
+## The FFTW version does not work
 If the FFTW **Stitching Program** type does not work the most likely reason is MIST cannot find the required library file.
 
 FFTW uses compiled native libraries to perform fast Fourier Transforms. Without these native libraries the FFTW version cannot run.
@@ -669,10 +674,10 @@ Details are available by operating system:
 * [Linux](#linux)
 
 
-####Windows
+#### Windows
 For Windows the correct FFTW library file should have been included with the plugin installation. To confirm this navigate to the folder where Fiji is installed. Then confirm the file "libfftw3.dll" exists in the path "lib" >> "fftw" in the directory Fiji is installed. The file might not be named exactly "libfftw3.dll", however it will always end in ".dll". If that file exists then confirm that MIST is pointing at that location in the advanced parameters tab. Open MIST, select the Advanced tab, select the FFTW **Stitching Program** type. Verify that **FFTW Library File** contains the path to the "libfftw3.dll" file you confirmed exists. Ensure the path does not just point to the correct folder, make sure that it points right at the library file. For example, "C:\\Fiji.app\\lib\\fftw\\libfftw3.dll".
 
-####OSX
+#### OSX
 For OSX (Mac) you must install FFTW before you are able to use the FFTW **Stitching Program** type. See the FFTW [installation guide](https://github.com/NIST-ISG/MIST/wiki/Install-Guide) for instructions on how to install FFTW.
 
 Once FFTW in installed ensure that the **FFTW Library File** parameter under the MIST Advanced parameters tab points to the location where FFTW was installed. The library file should end with ".dylib". The default location for the FFTW library is in "/usr/local/lib".
@@ -684,7 +689,7 @@ Once FFTW in installed ensure that the "FFTW Library File" parameter under the M
 
 
 ***
-##My stitching performance is not good
+## My stitching performance is not good
 There are many factors that can impact the performance of the MIST stitching:
 
 * [Image Locality](#image-locality)
@@ -692,7 +697,7 @@ There are many factors that can impact the performance of the MIST stitching:
 * [CPU Saturation](#cpu-saturation)
 
 
-####Image Locality
+#### Image Locality
 The largest factor in the stitching performance is where the images are located.
 
 MIST is designed with the expectation that the image to be stitched are stored on a local internal hard drive on the computer performing the stitching.
@@ -708,14 +713,14 @@ Other image location options are included here ranked from slowest to fastest:
 
 If the images are not local, read time will dominate the stitching time.
 
-####Memory Capacity
+#### Memory Capacity
 If the images are stored on a local disk, the next performance bottleneck is a lack of system memory.
 
 If the computer performing the stitching does not have enough memory to hold all image tiles in memory, tiles will be release and re-read as required slowing down the computation.
 
 When possible MIST will trade memory usage for compute time, increasing the required memory to lower the compute time. MIST is able to stitch your data even with low memory, but it will just be slow. The ideal case is when the computer has enough memory to store all image tiles in memory to allow MIST to read each image tile once and only once.
 
-####CPU Saturation
+#### CPU Saturation
 If memory is not an issue then the next bottleneck is the CPU.
 
 Modern CPUs often have many cores and it might take several threads of compute work to saturate the CPU. MIST has an advanced parameter that controls how many **CPU Worker Threads** are used. By default this value is set to the number of cores available on the computer in an attempt to saturate the CPU by providing it enough work. Increasing the number of **CPU Worker Threads** beyond the default is strongly discouraged. The number of **CPU Worker Threads** should only be used to artificially throttle the CPU.
@@ -726,17 +731,17 @@ One of the MIST **Stitching Program** types is CUDA, which utilizes an NVidia GP
 
 
 ***
-##I have a GPU in my machine but it is not showing up
-Under the MIST Advanced parameters tab select the CUDA **Stitching Program** type. Press the button labeled **Execute Device Query** to call the CUDA device query and find which GPUs the CUDA system can find connected. If you expect to see a GPU which does not show up, check that you have the proper version of the CUDA toolkit is installed. See [CUDA Install Guide](https://github.com/NIST-ISG/MIST/wiki/Install-Guide) for directions on how to install the CUDA toolkit version that is required. If the proper toolkit is installed and the GPU does not show up, the GPU might not have the required compute capability, or it might not operate with CUDA in the manner MIST is expecting. Debugging GPU compatibility is beyond the scope of this FAQ.
+## I have a GPU in my machine but it is not showing up
+Under the MIST Advanced parameters tab select the CUDA **Stitching Program** type. Press the button labeled **Execute Device Query** to call the CUDA device query and find which GPUs the CUDA system can find connected. If you expect to see a GPU which does not show up, check that you have the proper version of the CUDA toolkit is installed. See [CUDA Install Guide](https://github.com/NIST-ISG/MIST/wiki/Install-Guide) for directions on how to install the CUDA toolkit version that is required. If the proper toolkit is installed and the GPU does not show up, the GPU might not have the required compute capability (compute capability of 3.0, Kepler architecture or newer), or it might not operate with CUDA in the manner MIST is expecting. Debugging GPU compatibility is beyond the scope of this FAQ.
 
 
 ***
-##How to stitch from metadata
-To stitch from metadata there must be a previous execution of MIST that generated the metadata the current stitching will use. In the previous run, MIST output several metadata files into the directory indicated by the **Metadata Directory** specified in the Output tab. To setup the new stitching from metadata, enter the new image grid information into the Input tab. Turn the **Assemble From Metadata** checkbox on. In the Output tab enter into **Metadata Directory** the filepath to the directory holding the metadata files from which to stitch. If you don't want to overwrite the previous run, change the output **Filename Prefix** so that the image about to be created is named differently than the previous one. Alternately, the **Output Directory** and **Metadata Directory** can differ from the previous run of MIST as long as you copy the global positions text file from the previous run **Metadata Directory** into the current run **Metadata Directory**.
+## How to stitch from metadata
+To stitch from metadata there must be a previous execution of MIST that generated the metadata the current stitching will use. In the previous run, MIST output several metadata files into the directory indicated by the **Metadata Directory** specified in the Output tab. To setup the new stitching from metadata, enter the new image grid information into the Input tab. Turn the **Assemble From Metadata** checkbox on. This will enable the **Global Positions File** box. Enter into **Global Positions File** the filepath to the global positions metadata file from which you want to stitch. The global positions file file contains the final positions of each individual image tile in the output stitched image and those positions are used to assemble the new images into a mosaic.
 
 
 ***
-##Stitching Time-Slices
+## Stitching Time-Slices
 MIST is designed to stitch 2D image grid datasets. It does not address volumetric or 3D stitching which requires a system to identify and correlate features across a third dimension.
 
 However, MIST has the facility for handling a sequence of independent image grids. This ability to iterate over a series of independent image grids enables both time-lapse stitching, as well as z-stack stitching. Since each stitched image grid is independent, MIST does not care whether it is iterating over time-slices, or z-stacks.
@@ -749,16 +754,16 @@ Any series of independent image grids can be input into MIST as time-slices in o
 
 
 ***
-##Stitching Multiple Channels
+## Stitching Multiple Channels
 MIST does not currently support the direct stitching of multiple image channels.
 
-However, by taking advantage of the assemble from metadata functionality one can perform the same task. If you have a dataset with two channels that you want to stitch, first select which channel to use for stitching. Setup and run MIST for this channel. To assemble the second channel using the same translations the first channel generated, re-launch MIST. In the input tab update the **Filename Pattern** to reflect the second channel. Select **Assemble From Metadata**. In the output tab keep the same **Output Directory** and **Metadata Directory**. Change the output filename prefix to something different than what was used for the first channel. Select **Begin Stitching** and MIST will use the global positions file it finds in the **Metadata Directory** to assemble the new channel into a stitched image. So long as the **filename Prefix** is different per channel there should be no name conflicts.
+However, by taking advantage of the assemble from metadata functionality one can perform the same task. If you have a dataset with two channels that you want to stitch, first select which channel to use for stitching. Setup and run MIST for this channel. To assemble the second channel using the same translations the first channel generated, re-launch MIST. In the input tab update the **Filename Pattern** to reflect the second channel. Select **Assemble From Metadata**. This will enable the **Global Positions File** text box. Enter into the **Global Positions File** box the filepath to the global positions metadata file to use to assemble the new channel.
 
-The global positions metadata file is what MIST uses to assemble from metadata. If you want to put each channel into a different **Output Directory** and **Metadata Directory**, simply ensure that you have copied the global positions text file into the **Metadata Directory** of the channel you are trying to assemble from metadata.
+In the output tab keep the same **Output Directory** and **Metadata Directory**. Change the output filename prefix to something different than what was used for the first channel. Select **Begin Stitching** and MIST will use the global positions file selected by the **Global Positions File** text box to assemble the new channel into a stitched image.
 
 
 ***
-##Stitching using a Macro Script
+## Stitching using a Macro Script
 ImageJ/Fiji has the ability to record and run Macro script to automate tasks. See an [Introduction to Macro Programming](http://fiji.sc/Introduction_into_Macro_Programming) for a general overview of macro programming in Fiji.
 
 To create a MIST stitching macro use the macro recorder.
@@ -773,7 +778,26 @@ The macro recorder should capture the information required to run MIST from a ma
 
 
 ***
-##Submitting issue or bug report
+## What is Stage Repeatability
+A motorized mechanical XY-Stage is used to move a biological sample with respect to the microscope’s optical imaging system. This movement is done by two independent stepper motor linear actuators, one for each direction.
+
+It is important to understand the mechanical limitations of a stepper motor linear actuator mainly with regards to its accuracy and repeatability.
+
+_Accuracy_: Actuator motion can only be as true as the mechanical components permit. The accuracy is the actuator’s ability to provide precise increments of motion along its axis. In a mechanical system, this primarily concerns the lead screw as well as the feedback device (encoder, linear scale etc.). Lead accuracy of the screw, resolution of encoders, and ability of the controller must combine to produce the desired accuracy. In most microscopes the accuracy is very high and can be calibrated.
+
+_Repeatability_: Repeatability is the ability of a device to reach a specific location multiple times. It does not take into account the trueness of the position but rather the ability to go back to that position. Many times the actuator will follow a slightly bowed or twisted path due to imperfect construction. The repeatability is the measure of uncertainty relative to a given actuator movement. The repeatability cannot be calibrated, but it can be measured for any microscope stage. Each time the stage controller requests a position value, the actual resulting position is within repeatability of the requested value.
+
+In a grid tiling, the positions (x, y), that the stage will go to, have an uncertainty equal to the stage repeatability (x &plusmn; r, y &plusmn; r). However, translations (dx, dy) computed in the vertical or horizontal directions between consecutive tiles are differences between respective positions. Thus, the uncertainty on the computed translation values is 2*repeatability(dx &plusmn; 2r, dy &plusmn; 2r).
+
+When computing vertical translations between two consecutive tiles, the dx and dy components will correspond to the projection of the stage displacement on the camera coordinate systems (which might have a fixed rotational angle) with an uncertainty equal to 2*repeatability. We use this information to estimate the stage repeatability from the computed translations.
+
+The **Stage Repeatability** value can be entered into MIST under the advanced parameters tab of the GUI. MIST expects a **Stage Repeatability** values in pixels.
+
+
+
+
+***
+## Submitting issue or bug report
 The code for MIST is being stored and managed on Github which has the functionality to report and track issues. To report a bug go to the [MIST Github page](https://github.com/NIST-ISG/MIST) and select "Issues" on the right hand side of the page. Or go directly to the [Issues page](https://github.com/NIST-ISG/MIST/issues). To create a new issue select the green "New Issue" button on the top right side of the page.
 
 When posting in issue please be as specific as you can and if possible include the following data generated by MIST from the stitching experiment that encountered the error.

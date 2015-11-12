@@ -43,10 +43,13 @@ Note: _64-bit Windows systems should be able to run the FFTW version without add
 ## FFTW Installation on Unix (64-bit Mac OSX/Linux)
 
 1. Download fftw-3.3.4.tar.gz from http://www.fftw.org/download.html
-2. Extract source code to directory (tar xzvf fftw-3.3.4.tar.gz)
-3. From a terminal locate source code and run the following commands:
+2. Extract source code to directory (terminal command: "tar -xzvf fftw-3.3.4.tar.gz")
+3. From a terminal locate source code and run the following commands to compile the 32bit and 64bit versions:
 
 >         ./configure --enable-shared
+>         make
+>         sudo make install
+>         ./configure --enable-float --enable-shared
 >         make
 >         sudo make install
 
@@ -73,7 +76,7 @@ CUDA is the Compute Unified Device Architecture and is a language developed by N
 
 **Requirements:**
 
-1. NVIDIA GPU installed on your system
+1. NVIDIA GPU installed on your system (compute capability 3.0 or better, equivalent to Kepler architecture or newer)
 2. CUDA toolkit version 6.5
 3. Fiji 64-bit
 

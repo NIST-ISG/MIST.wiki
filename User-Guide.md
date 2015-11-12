@@ -38,7 +38,7 @@ In this section, we will walk through setting up running MIST on one of the 5x5 
   4. **Grid Width**: '5'
   5. **Grid Height**: '5'
 6. Modify **Image Directory** to '\[extractionPath\]/Small_Fluorescent_Test_Dataset/image-tiles'
-7. Select the Output tab and update **Output Directory** and **Metadata Directory** to define where the output files are to be saved
+7. Select the Output tab and update **Output Directory** to define where the output files are to be saved
 8. Set **Blending Mode**: to 'Overlay'
 8. Update **Display Stitched Image** and **Save Full Stitched Image** to selected/enabled
 9. To check the parameters defining the image grid, select **Preview (0% overlap)** which should generate and display a zero percent overlap tiling of the input images
@@ -190,6 +190,8 @@ The MIST plugin consists of five tabs. Below, we outline each tab and discuss al
 > **Overlap uncertainty** - Sets the overlap uncertainty variable when computing the global optimization. This value is used to specify the range when filtering translations as good or bad. It is used in conjunction with the horizontal and vertical overlap variables. This value is specified in percent. The value must be between 0 and 100. This value should generally not exceed 10. (Default: 5)
 
 > **Number of FFT Peaks** - Specifies the number of peaks to check when computing the phase correlation image alignment method. We have determined that modifying this value can yield more accurate pre-optimization displacements. This value should not exceed 10. (Default: 2)
+
+> **Use Double Precision?** - Specifies whether the FFTs and other stitching computation is done using 32bit floats of 64bit doubles. The default is 32bit, but if you are not getting a satisfactory stitching try using double precision.
 
 > **Log Level** - Sets the log level for the user interface and the stitching execution.
 > Possible Options:
